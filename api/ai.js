@@ -66,19 +66,27 @@ export default async function handler(req, res) {
   if (JSON.stringify(b.data || {}).length > 30000 || (b.q && String(b.q).length > 200)) return res.status(400).json({ error: 'Input too large' });
   const { sys, user } = make(b);
   const messages = [{ role: 'system', content: sys }, { role: 'user', content: user }];
-  const tries = [
-    { model, response_format: { type: 'json_object' }, reasoning_effort: 'low', max_completion_tokens: 3000 },
-    { model, max_completion_tokens: 3000 },
-    { model: 'openai/gpt-oss-20b', max_completion_tokens: 3000 },
-  ];
-  let last = '';
+  const big = model, small = 'openai/gpt-oss-20b';
+  // Spread load across two models: Groq's free-tier limits are per model.
+  const order = ['brief', 'verdict'].includes(b.task) ? [small, big] : [big, small];
+  const tries = order.flatMap((m) => [
+    { model: m, response_format: { type: 'json_object' }, reasoning_effort: 'low', max_completion_tokens: 1800 },
+    { model: m, max_completion_tokens: 1800 },
+  ]);
+  let last = '', limited = false;
   for (const t of tries) {
     try {
       const r = await groq({ ...t, messages }, key);
-      if (!r.ok) { last = `Groq ${r.status}: ${(await r.text()).slice(0, 160)}`; if (r.status === 401 || r.status === 429) break; continue; }
+      if (!r.ok) {
+        last = `Groq ${r.status}: ${(await r.text()).slice(0, 160)}`;
+        if (r.status === 401) break;
+        if (r.status === 429) { limited = true; await new Promise((z) => setTimeout(z, 600)); }
+        continue;
+      }
       const j = await r.json();
       return res.status(200).json(parse(j.choices[0].message.content || ''));
     } catch (e) { last = String(e.message || e); }
   }
+  if (limited) return res.status(429).json({ error: last });
   return res.status(502).json({ error: last || 'AI request failed' });
 }
