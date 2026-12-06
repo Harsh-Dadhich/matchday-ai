@@ -1,0 +1,727 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MATCHDAY AI · Who Can Win It</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F9;--s:#FFFFFF;--s2:#EDF1F6;--a:#0E9F63;--t:#14202E;--m:#64748B;--b:#E1E7EE;--r:#E5484D;--i:#2F6FED;--u:#C58A00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0)}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:110px}
+body{background:var(--bg);color:var(--t);font:14px/1.5 Inter,system-ui,sans-serif;padding-bottom:150px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+h1,h2,h3,.n{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-variant-numeric:tabular-nums}
+h2{font-size:22px;margin:26px 0 10px;display:flex;align-items:center}h2:before{content:"";width:4px;height:18px;background:var(--a);border-radius:2px;margin-right:9px}h2 small{margin-left:auto;font:500 12px Inter;color:var(--m)}h3{font-size:19px}
+header{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--b);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.logo{font:700 22px 'Barlow Condensed';letter-spacing:1px}.logo b{color:var(--a)}
+.pill{flex:1;min-width:0;background:var(--s);border:1px solid var(--b);border-radius:30px;padding:6px 12px;display:flex;gap:8px;align-items:center;font-size:13px;white-space:nowrap;overflow:hidden}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--r);animation:p 1.4s infinite;flex:none}@keyframes p{50%{opacity:.3}}
+main{max-width:1060px;margin:0 auto;padding:6px 14px}
+.nt{display:none;max-width:1060px;margin:0 auto;padding:0 14px;border-bottom:1px solid var(--b)}.nt button{padding:12px 18px;color:var(--m);font-weight:500;border-bottom:2px solid transparent}.nt .on{color:var(--t);border-color:var(--a)}
+.nb{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fffffff2;border-top:1px solid var(--b);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0))}.nb button{flex:1;text-align:center;font-size:10px;color:var(--m);padding:4px}.nb .on{color:var(--a)}.nb span{display:block;font-size:18px}
+@media(min-width:900px){.nt{display:flex}.nb{display:none}body{padding-bottom:30px}.g2{grid-template-columns:1fr 1fr!important}.g3{grid-template-columns:repeat(3,1fr)!important}}
+.c{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:16px;box-shadow:0 1px 2px #0f20330d}.c.h{cursor:pointer;transition:.15s}.c.h:hover{border-color:var(--a);transform:translateY(-2px);box-shadow:0 10px 26px #0f20331f}
+.g2,.g3{display:grid;gap:12px;grid-template-columns:1fr}.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.mut{color:var(--m)}.sm{font-size:12px}.acc{color:var(--a)}.w{width:100%}
+.ch{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--s2);color:var(--m);border:1px solid var(--b)}.ch.a{background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a);border-color:color-mix(in srgb,var(--a) 35%,transparent)}.ch.r{background:#FF5A5F1f;color:var(--r);border-color:#FF5A5F55}.ch.y{background:#F5C5181f;color:var(--u);border-color:#F5C51855}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{white-space:nowrap;padding:6px 14px;border-radius:30px;background:var(--s);border:1px solid var(--b);color:var(--m);font-size:13px}.tabs .on{background:var(--a);color:#fff;border-color:var(--a);font-weight:600}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#E7EFFF 0%,#FFFFFF 50%,#FFF5D1 100%);border-color:#D5DEEA}
+.hero:after{content:"";position:absolute;left:50%;top:-60px;width:240px;height:240px;margin-left:-120px;border-radius:50%;border:2px solid #0f203310;box-shadow:0 0 0 30px #0f203306,0 0 0 60px #0f203304;pointer-events:none}
+.sc{font:700 46px/1 'Barlow Condensed'}.big{font:700 40px/1 'Barlow Condensed'}
+.pb{height:8px;border-radius:8px;background:var(--u);overflow:hidden;display:flex}.pb i{background:var(--i)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.st div{background:var(--s2);border-radius:10px;padding:8px 10px}.st b{display:block;font:700 22px 'Barlow Condensed'}
+.ball{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s2);font:600 13px Inter;margin-right:4px}.ball.f{background:var(--i);color:#fff}.ball.s{background:var(--a);color:#fff}.ball.w{background:var(--r);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--m);font-weight:500;border-bottom:1px solid var(--b);font-size:12px}td{border-bottom:1px solid #E1E7EE}.ov{overflow-x:auto}
+.lk{font-weight:600;border-bottom:1px dashed var(--a)}
+.bars{display:flex;gap:7px;align-items:flex-end;height:100px;margin:8px 0;position:relative}.bars div{flex:1;text-align:center;font-size:10px;color:var(--m)}.bars i{display:block;border-radius:4px 4px 0 0;margin-bottom:3px;min-height:3px}
+.hc{position:relative;overflow:hidden}.hc:before{content:"";position:absolute;inset:0 0 auto 0;height:70px;background:linear-gradient(var(--tc),transparent);opacity:.14}.hc>*{position:relative}
+.cm{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--b)}.cm .o{flex:none;width:50px;text-align:center}.cm.M{background:linear-gradient(90deg,#F5C51822,transparent);border-radius:12px;padding:12px}.cm.T{background:linear-gradient(90deg,#FF9F4322,transparent);border-radius:12px;padding:12px}
+input{font:inherit;color:var(--t);background:var(--s);border:1px solid var(--b);border-radius:30px;padding:9px 14px;width:100%;outline:0}input:focus{border-color:var(--a)}select{font:inherit;color:var(--t);background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:6px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--b)}.kv span:first-child{color:var(--m)}.kv span:last-child{text-align:right}
+.cb{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin:8px 0;font-size:12px}.cb b{font:700 18px 'Barlow Condensed'}.cb div{height:6px;background:var(--b);border-radius:4px;overflow:hidden}
+#in{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#FFFFFF,#E3E9F0 72%);transition:opacity .6s,visibility .6s;cursor:pointer}#in.x{opacity:0;visibility:hidden}#in svg{overflow:visible}
+.bal{animation:fl 2s cubic-bezier(.4,0,.6,1) forwards}.bat{transform-origin:200px 20px;animation:sw 2s ease-in-out forwards}.fh{animation:fh 2s forwards;opacity:0}
+@keyframes fl{0%{transform:translate(-330px,34px)}52%{transform:translate(0,0) rotate(900deg)}100%{transform:translate(-340px,-330px) rotate(1700deg) scale(.2);opacity:0}}@keyframes sw{0%,42%{transform:rotate(-58deg)}60%,100%{transform:rotate(42deg)}}@keyframes fh{0%,50%{opacity:0;transform:scale(.3)}54%{opacity:.9}100%{opacity:0;transform:scale(3)}}
+.tt{font:700 clamp(44px,13vw,70px)/1 'Barlow Condensed';letter-spacing:3px;opacity:0;animation:ti .8s 2.4s forwards}.tt b{color:var(--a)}.tg{color:var(--m);opacity:0;animation:ti .8s 2.9s forwards;margin-top:8px;font-size:13px}.sk{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:var(--m);font-size:12px}@keyframes ti{from{opacity:0;transform:translateY(16px);letter-spacing:12px}to{opacity:1;transform:none}}
+#fx{position:fixed;inset:0;z-index:90;pointer-events:none;display:none;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),#0B1018d9 72%)}#fx.o{display:grid;animation:fo .35s 1.95s forwards}@keyframes fo{to{opacity:0}}
+.ft{font:italic 700 clamp(64px,19vw,150px)/1 'Barlow Condensed';color:#fff;text-shadow:0 0 40px var(--c),0 6px 0 var(--c);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}.fs{margin:10px auto 0;font-weight:600;color:#fff;max-width:80vw}@keyframes pop{from{transform:scale(.3) rotate(-6deg);opacity:0}}
+.fl{display:inline-block;animation:fb .8s ease-out both}@keyframes fb{from{transform:translate(-45vw,30vh) scale(.4) rotate(-400deg)}}
+.pa{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:2px;background:var(--c);animation:pb 1.2s ease-out forwards}@keyframes pb{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.bl{animation:bf .9s .15s ease-out forwards}@keyframes bf{to{transform:translate(var(--d),-26px) rotate(160deg);opacity:0}}
+#in svg:not(.rb){display:none}.bk{animation:bn 2.4s both}.shd{transform-origin:100px 212px;animation:sh 2.4s both}.spn{animation:sp 2.4s cubic-bezier(.1,.6,.3,1) both}
+@keyframes bn{0%{transform:translateY(-340px);animation-timing-function:cubic-bezier(.5,0,1,.6)}34%{transform:translateY(0);animation-timing-function:cubic-bezier(0,.4,.5,1)}50%{transform:translateY(-95px);animation-timing-function:cubic-bezier(.5,0,1,.6)}64%{transform:translateY(0);animation-timing-function:cubic-bezier(0,.4,.5,1)}76%{transform:translateY(-30px);animation-timing-function:cubic-bezier(.5,0,1,.6)}86%,100%{transform:translateY(0)}}
+@keyframes sh{0%{transform:scale(.25);opacity:.2}34%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.7}64%{transform:scale(1);opacity:1}76%{transform:scale(.88)}86%,100%{transform:scale(1);opacity:1}}@keyframes sp{from{transform:rotate(-720deg)}to{transform:rotate(0)}}
+#pk{position:fixed;inset:0;z-index:95;background:radial-gradient(circle at 50% 30%,#fff,#E3E9F0);display:none;place-items:center;padding:20px;overflow-y:auto}#pk.o{display:grid}.fe{position:fixed;font-size:30px;pointer-events:none;z-index:96;animation:up 1.2s ease-out forwards}@keyframes up{to{transform:translateY(-130px);opacity:0}}
+.rw{display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;border-bottom:1px solid var(--b)}.ck{margin-left:auto;width:24px;height:24px;border-radius:50%;border:2px solid #C9D3DF}.ck.on{background:var(--a);border-color:var(--a);box-shadow:inset 0 0 0 4px #fff}#md{position:fixed;inset:0;z-index:92;background:#0f2033b8;display:none;place-items:center;padding:16px}#md.o{display:grid}.mc{background:#fff;border-radius:18px;padding:14px;max-width:560px;width:100%}.pg{width:0;animation:pgr 14s linear infinite}@keyframes pgr{to{width:100%}}.mc.pz .pg{animation-play-state:paused}
+#fp{position:fixed;top:56px;right:10px;width:340px;max-width:calc(100% - 20px);max-height:78vh;overflow-y:auto;z-index:30;display:none;box-shadow:0 16px 40px #0f203333}#fp.o{display:block}.flg{flex:none}
+.hr2{display:flex;gap:8px;align-items:center;width:100%}.sy{display:flex;flex:1;min-width:0;border:1px solid var(--b);border-radius:20px;overflow:hidden}.sy button{flex:1;text-align:center;padding:5px 3px;font-size:11px;color:var(--m);white-space:nowrap}.sy .on{background:var(--a);color:#fff;font-weight:600}.shd2{display:flex;width:100%;gap:8px;align-items:center;flex-wrap:wrap}
+#dk .dk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(46px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);max-width:560px;z-index:21;background:#fffffff5;border:1px solid var(--b);border-radius:16px;padding:10px 12px;box-shadow:0 8px 28px #0f203329;backdrop-filter:blur(8px)}@media(min-width:900px){#dk .dk{bottom:14px}}
+.bt{flex:1;text-align:center;padding:9px 6px;border-radius:12px;background:var(--a);color:#fff;font-weight:600;font-size:12px}.bt.o{background:#fff;color:var(--a);border:1px solid var(--a)}
+#ts{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#14202E;color:#fff;padding:9px 16px;border-radius:20px;z-index:99;opacity:0;pointer-events:none;transition:.2s}#ts.o{opacity:1}
+@media(prefers-reduced-motion:reduce){#in{display:none}.ft,.pa,.fl,.bl{animation:none}}
+/* Situational intelligence layer */
+.vd{display:inline-block;font:700 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.4px;padding:7px 13px;border-radius:20px;background:var(--s2);color:var(--m);border:1px solid var(--b)}
+.vd.g{background:#0E9F631a;color:#0B7A4C;border-color:#0E9F6355}.vd.y{background:#F5C5181f;color:#8A6200;border-color:#F5C51877}.vd.r{background:#E5484D17;color:#C2272D;border-color:#E5484D55}
+.fm5{display:flex;gap:6px;margin:6px 0}.fm5 div{flex:1;min-width:0;border-radius:10px;padding:6px 2px;text-align:center;background:var(--s2);font-size:10px;color:var(--m);line-height:1.3}.fm5 b{display:block;font:700 19px/1.15 'Barlow Condensed',sans-serif;color:var(--t)}.fm5 .hi{background:#0E9F631f}.fm5 .hi b{color:#0B7A4C}.fm5 .lo{background:#E5484D12}.fm5 .lo b{color:#B4262B}
+.tl4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0}@media(min-width:900px){.tl4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--s2);border-radius:12px;padding:10px;min-width:0}.tile span{display:block;font-size:11px;color:var(--m);line-height:1.35}.tile b{display:block;font:700 24px/1.15 'Barlow Condensed',sans-serif;margin:3px 0}
+.lab{font:600 11px Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--m);margin:16px 0 6px}
+.qw{display:grid;gap:8px;margin-bottom:10px}@media(min-width:900px){.qw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qc{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;background:var(--s);border:1px solid var(--b);font-weight:600;font-size:14px;line-height:1.3;transition:.15s;box-shadow:0 1px 2px #0f20330d}.qc:hover{border-color:var(--a)}.qc i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s2);font:700 13px 'Barlow Condensed',sans-serif;font-style:normal;color:var(--a)}.qc.on{background:var(--a);color:#fff;border-color:var(--a)}.qc.on i{background:#ffffff33;color:#fff}
+.seg{display:flex;border:1px solid var(--b);border-radius:20px;overflow:hidden;background:var(--s)}.seg button{padding:6px 12px;font-size:12px;color:var(--m)}.seg .on{background:var(--a);color:#fff;font-weight:600}
+.ai{background:var(--s2);border-radius:12px;padding:12px;margin-top:12px}
+.swp{animation:swp .35s ease both}@keyframes swp{from{opacity:0;transform:translateY(8px)}}
+.sk2{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--s2),#fff,var(--s2));background-size:200% 100%;animation:shm 1s linear infinite;margin:12px 0}@keyframes shm{to{background-position:-200% 0}}
+.meter{height:6px;background:var(--b);border-radius:4px;overflow:hidden;margin-top:2px}.meter i{display:block;height:100%;background:var(--a);border-radius:4px}
+.xf{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.xf .tile{flex:none;width:176px;background:#ffffffcc;border:1px solid var(--b);scroll-snap-align:start}
+.hero>*{position:relative}
+#dw{position:fixed;inset:0;z-index:93;pointer-events:none}#dw .dwb{position:absolute;inset:0;background:#0f2033;opacity:0;transition:opacity .25s}#dw .dws{position:absolute;left:50%;bottom:0;width:100%;max-width:660px;max-height:88vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px #0f203333}#dw.o{pointer-events:auto}#dw.o .dwb{opacity:.55}#dw.o .dws{transform:translate(-50%,0)}.hdl{width:42px;height:4px;border-radius:4px;background:#C9D3DF;margin:2px auto 12px}
+.fo3{grid-template-columns:1fr 1.5fr 1fr!important}.fo3 span{text-align:center}
+@media(prefers-reduced-motion:reduce){.swp,.sk2{animation:none}#dw .dws,#dw .dwb{transition:none}}
+/* v3: four tabs, dugout AI, spoiler shield, media */
+.l2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+main section{margin-bottom:8px}h2{margin:30px 0 12px}
+.prob{font:700 clamp(24px,6.4vw,34px)/1.08 'Barlow Condensed',sans-serif;text-wrap:balance;margin:6px 0 10px}
+.askf{display:flex;gap:8px;margin:2px 0 12px}.askf input{flex:1;min-width:0;border-radius:14px;font-size:16px;min-height:46px}.askf button{flex:none;padding:0 18px;border-radius:14px;background:var(--a);color:#fff;font-weight:600;min-height:46px}.askf button[disabled]{opacity:.5}
+.ph{object-fit:cover;flex:none;display:block;background:var(--s2)}
+.stream{font-size:14px;min-height:40px;margin-top:10px;color:var(--t)}
+details.c>summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}details.c>summary::-webkit-details-marker{display:none}details.c>summary:after{content:"Show";font:500 12px Inter,sans-serif;color:var(--a)}details.c[open]>summary:after{content:"Hide"}
+.syncbar{display:flex;flex-direction:column;gap:6px;width:100%}
+.sy button{min-height:30px}
+.dk .bt{min-height:34px;padding:6px}.dk{padding:7px 10px}.dk .row+.row{margin-top:6px!important}.hero p.l2{display:block;overflow:visible}
+.mmf{display:grid;gap:8px}.mmf input,.mmf select{width:100%;font-size:16px;border-radius:12px;padding:9px 12px;border:1px solid var(--b);background:var(--s)}.mmf input[type=file]{padding:8px;font-size:14px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--b);font-size:13px}
+.vid{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block}
+.foot{font-size:12px;color:var(--m);margin:22px 0 8px;text-align:center}
+@media(max-width:420px){header{gap:6px 8px;padding:8px 10px}.logo{font-size:19px}.fwt{display:none}.pill{font-size:12px;padding:6px 10px}.nb button{font-size:11px}main{padding:6px 12px}.c{padding:14px}}
+@media(min-width:900px){.syncbar{max-width:520px}}
+</style></head><body>
+<div id="in"><div style="text-align:center"><svg class="rb" width="220" height="264" viewBox="0 0 200 240" style="overflow:visible"><defs><radialGradient id="lb" cx=".34" cy=".3" r=".9"><stop offset="0" stop-color="#E5483F"/><stop offset=".35" stop-color="#B8171D"/><stop offset=".75" stop-color="#7C0B12"/><stop offset="1" stop-color="#3E0508"/></radialGradient><radialGradient id="vg" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><radialGradient id="sd"><stop offset="0" stop-color="#0f2033" stop-opacity=".5"/><stop offset="1" stop-color="#0f2033" stop-opacity="0"/></radialGradient><filter id="gn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.1"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="bb"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="cp"><circle cx="100" cy="135" r="70"/></clipPath></defs><ellipse class="shd" cx="100" cy="212" rx="64" ry="9" fill="url(#sd)"/><g class="bk"><circle cx="100" cy="135" r="70" fill="url(#lb)"/><g clip-path="url(#cp)"><g class="spn" style="transform-origin:100px 135px"><g transform="rotate(-24 100 135)" fill="none"><path d="M24 135A76 26 0 0 0 176 135" stroke="#5E070C" stroke-width="6"/><path d="M24 135A76 26 0 0 0 176 135" stroke="#D3403A" stroke-width="1.4" transform="translate(0 -2.5)"/><g stroke="#F4E6C3" stroke-width="2.2" stroke-dasharray="3.5 3"><path d="M24 135A76 26 0 0 0 176 135" transform="translate(0 -10)"/><path d="M24 135A76 26 0 0 0 176 135" transform="translate(0 -15)"/><path d="M24 135A76 26 0 0 0 176 135" transform="translate(0 10)"/><path d="M24 135A76 26 0 0 0 176 135" transform="translate(0 15)"/></g></g></g></g><circle cx="100" cy="135" r="70" fill="#000" filter="url(#gn)"/><circle cx="100" cy="135" r="70" fill="url(#vg)"/><ellipse cx="75" cy="98" rx="26" ry="17" fill="#fff" opacity=".5" filter="url(#bb)" transform="rotate(-30 75 98)"/><ellipse cx="70" cy="94" rx="7" ry="4" fill="#fff" opacity=".75" transform="rotate(-30 70 94)"/></g></svg><svg width="300" height="210" viewBox="0 0 300 210"><ellipse cx="150" cy="198" rx="125" ry="7" fill="#20C77A" opacity=".25"/><g class="bat"><rect x="192" y="44" width="16" height="104" rx="6" fill="#E6C08A"/><rect x="197" y="8" width="6" height="40" rx="3" fill="#20C77A"/></g><circle class="fh" cx="178" cy="124" r="34" fill="#fff"/><g class="bal"><g transform="translate(178 124)"><circle r="16" fill="#D6362F"/><path d="M-12-8c6 5 6 11 0 16M12-8c-6 5-6 11 0 16" stroke="#fff" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/></g></g></svg><div class="tt">MATCH<b>DAY</b> AI</div><div class="tg">Don't just follow the score. Follow the story.</div></div><div class="sk">Tap to skip</div></div>
+<div id="fx"></div><div id="app"></div><div id="dk"></div><div id="ts" role="status"></div><div id="fp" class="c"></div><div id="md"></div><div id="dw"></div>
+<script>
+/* =====================================================================
+   1. MOCK DATA LAYER
+   Everything the UI shows comes from MOCK. To go live:
+   - MOCK.match, MOCK.scorecard, MOCK.commentary  -> live score + ball-by-ball feed
+   - MOCK.players[id].last5 / career / venue / situ / h2h / pressure -> cricket stats API (player splits)
+   - MOCK.venue (dimensions, pitch, x-factors)     -> venue + pitch report feed
+   - MOCK.verdict, MOCK.dugout, MOCK.asks, MOCK.primed,
+     players[id].fit / .why                       -> LLM backend (API.ask / API.verdict already call Claude via `sample`)
+   - MOCK.sim                                      -> upcoming balls for the demo simulator (replace with the live feed)
+   - MOCK.clips                                    -> streaming provider clip catalogue (assetId / linkOut)
+   All figures are illustrative demo data, not real statistics.
+   ===================================================================== */
+const MOCK={
+teams:{IND:{n:'India',c:'#2F7BFF',d:'#0c2352',acc:'#1F5FD6'},AUS:{n:'Australia',c:'#F5C518',d:'#463a05',acc:'#B07A00'}},
+defaultTeam:'IND',
+opp:{IND:['v SA','v SA','v ENG','v NZ','v AUS'],AUS:['v NZ','v NZ','v ENG','v SA','v IND']},
+
+/* ---- live match state ---- */
+match:{title:'2nd T20I',venueShort:'MCG, Melbourne',
+ first:{t:'AUS',r:178,w:4,o:'20.0'},
+ chase:{t:'IND',r:125,w:3,balls:90},target:179,
+ striker:'tv',
+ pair:[{id:'tv',r:26,b:24,f:2,s:1},{id:'hp',r:0,b:0,f:0,s:0}],
+ partnership:{r:0,b:0,wkt:'4th'},
+ bowler:{id:'ms',fig:'3-0-29-0'},
+ lastWicket:'Suryakumar c David b Zampa 44 (33), 14.6 ov',
+ winProb:{IND:44,AUS:56},
+ perOver:[6,9,11,7,8,10,5,7,9,8,12,6,9,10,8]},
+
+/* ---- venue + pitch ---- */
+venue:{name:'Melbourne Cricket Ground',
+ x:[['Square boundaries','81 m','Long. Sweeps and pulls get caught in the deep.'],['Straight boundaries','72 m','Shorter. Straight sixes are the release valve.'],['Pitch','Gripping','Dry. Spin has gone at 7.9 an over today, pace at 8.6.'],['Dew','Low','The ball stays dry, so spinners keep their grip late.'],['Avg 1st innings','166','178 is about 12 above par here.']],
+ read:'A dry, gripping MCG rewards wrist-spin, straight hitters and batters who can rotate strike square. Pace off the ball is hard to hit, so hard-length pace at the death is the bowling to target.'},
+
+/* ---- players: recent innings, career, venue split, hidden situational splits, AI fit ----
+   last5 batters: [runs, balls] · bowlers: [wkts, runs, overs] · career: [mat, runs|wkts, avg, SR|econ]
+   situ: [label, value, benchmark] · h2h: vs player id · pressure: 0-100 */
+players:{
+as:{clutch:60,n:'Abhishek Sharma',t:'IND',r:'Opener',j:4,hand:'Left-hand bat',last5:[[58,29],[74,37],[12,9],[46,24],[31,16]],career:[41,'1,380','36.4','187.2'],impact:78,
+ venue:{key:'Venue boundary %',val:'24%',line:'MCG: 3 inns, 142 runs, SR 183'},opp:'vs Australia: 5 inns, 211 runs',
+ situ:[['Powerplay SR','192','Team avg 141'],['Avg chasing 170+','33.1','Team avg 27'],['First-10-balls dot %','29%','Team avg 41%'],['SR vs leg-spin','138','vs pace 205']],
+ pressure:64,h2h:{vs:'jh',val:'27 (19)',line:'Out 2 times, incl. today'},
+ fit:{v:'Dismissed · 31 (16)',tone:'',note:'Fell to Hazlewood at 5.2 after a quick start.'},
+ style:'Left-handed power opener who attacks from ball one.',why:'Three 45+ scores in his last five at SR 187. Already out today, so his job is done.'},
+sk:{clutch:62,n:'Suryakumar Yadav',t:'IND',r:'Batter',j:63,hand:'Right-hand bat',last5:[[44,26],[12,10],[63,35],[29,20],[35,24]],career:[78,'2,540','38.5','168.0'],impact:80,
+ venue:{key:'Venue boundary %',val:'21%',line:'MCG: 4 inns, 171 runs, SR 162'},opp:'vs Australia: 9 inns, 301 runs',
+ situ:[['SR overs 7-15','159','Team avg 132'],['Avg chasing 170+','36.0','Team avg 27'],['First-10-balls dot %','34%','Team avg 41%'],['SR vs leg-spin','131','vs pace 181']],
+ pressure:71,h2h:{vs:'az',val:'61 (48)',line:'Out 4 times, incl. today'},
+ fit:{v:'Dismissed · 44 (33)',tone:'',note:'Swept Zampa to long-on with the last ball of the 15th. His fourth dismissal to Zampa.'},
+ style:'360-degree No.3 and captain. Scores square of the wicket.',why:'Kept India in the chase with 44, but the long square boundaries here cost him in the end.'},
+tv:{clutch:88,n:'Tilak Varma',t:'IND',r:'Batter',j:72,hand:'Left-hand bat',last5:[[37,28],[56,38],[22,19],[41,30],[19,17]],career:[40,'1,150','47.9','143.0'],impact:88,
+ venue:{key:'Venue boundary %',val:'15%',line:'MCG: 2 inns, 58 runs, SR 132'},opp:'vs Australia: 4 inns, 140 runs',
+ situ:[['SR overs 16-20','152','Team avg 146'],['Avg chasing 170+','52.3','Team avg 27'],['First-10-balls dot %','38%','Team avg 41%'],['SR vs leg-spin on gripping pitches','128','Team avg 112']],
+ pressure:84,h2h:{vs:'az',val:'33 (26)',line:'Never dismissed by Zampa'},
+ fit:{v:'Strong matchup',tone:'g',note:'Set on 26 (24) and unbeaten in his last three chases of 170+. The one Indian batter fully settled on this surface.'},
+ style:'Left-hander who anchors and accelerates.',why:'Averages 52 when chasing 170+ and has never fallen to Zampa. If he bats through the 20th over, India are favourites. If he goes before the 18th, the ask passes 12 an over.'},
+hp:{clutch:76,slow:1,n:'Hardik Pandya',t:'IND',r:'All-rounder',j:33,hand:'Right-hand bat',last5:[[28,15],[41,22],[9,8],[33,17],[17,11]],career:[110,'1,890','27.4','141.0'],impact:79,
+ venue:{key:'Venue boundary %',val:'19%',line:'MCG: 5 inns, 120 runs, SR 148'},opp:'vs Australia: 12 inns, 231 runs',
+ situ:[['SR overs 16-20','168','Team avg 146'],['First-10-balls dot % vs spin','46%','vs pace 31%'],['SR vs leg-spin, first 10 balls','96','After 10 balls: 171'],['SR vs pace at the death','172','Team avg 151']],
+ pressure:72,h2h:{vs:'az',val:'34 (31)',line:'Out 2 times'},
+ fit:{v:'Settles after 8 balls',tone:'y',note:'Strikes at 96 in his first 10 balls against leg-spin, then 171 after. Starc first is the ideal start. Zampa first is the worst.'},
+ style:'Power-hitting all-rounder who bowls seam.',why:'SR 168 at the death this year, and his last eight sixes all came off pace. He is a slow starter against leg-spin, so the order of Australia\'s overs matters more than usual.'},
+rs:{clutch:86,n:'Rinku Singh',t:'IND',r:'Batter',j:35,hand:'Left-hand bat',last5:[[30,15],[8,7],[44,22],[17,9],[26,13]],career:[33,'720','46.0','164.5'],impact:83,
+ venue:{key:'Venue boundary %',val:'27%',line:'MCG: 2 inns, 58 runs off 33, SR 176'},opp:'vs Australia: 4 inns, 96 runs',
+ situ:[['SR overs 16-20','181','Team avg 146'],['Avg, last 5 overs of chases','61.0','Team avg 22'],['First-10-balls dot %','27%','Team avg 41%'],['SR vs left-arm pace','158','vs right-arm 170']],
+ pressure:89,h2h:{vs:'ms',val:'22 (12)',line:'Out once'},
+ fit:{v:'Strong matchup',tone:'g',note:'Next in. Best numbers in the squad for the last five overs of a chase.'},
+ style:'Left-handed finisher who hits straight.',why:'Averages 61 in the last five overs of chases at SR 181, and has the best MCG record of anyone yet to bat. The short straight boundaries suit his hitting.'},
+ap:{clutch:64,n:'Axar Patel',t:'IND',r:'All-rounder',j:20,hand:'Left-hand bat',last5:[[12,9],[20,14],[5,6],[31,19],[9,7]],career:[70,'610','20.3','135.0'],impact:70,
+ venue:{key:'Venue boundary %',val:'14%',line:'MCG: 2 inns, 41 runs off 30, SR 137'},opp:'vs Australia: 8 inns, 112 runs',
+ situ:[['SR overs 16-20','139','Team avg 146'],['Avg chasing 170+','18.5','Team avg 27'],['First-10-balls dot % vs pace','44%','Team avg 41%'],['Bowling today','4-0-34-0','Econ 8.5']],
+ pressure:61,h2h:{vs:'ms',val:'9 (10)',line:'Out once'},
+ fit:{v:'Reserve option',tone:'y',note:'Useful only if wickets fall. Slow to get going against pace at the death.'},
+ style:'Left-arm spinner who bats in the lower middle order.',why:'Solid but not a finisher on this evidence: SR 139 in overs 16-20 and 41 off 30 at the MCG.'},
+jb:{clutch:70,n:'Jasprit Bumrah',t:'IND',r:'Bowler',j:93,last5:[[2,24,4],[3,18,4],[1,27,4],[2,21,4],[3,16,4]],career:[75,'100','17.6','6.3'],impact:90,
+ venue:{key:'Venue dot ball %',val:'49%',line:'MCG: 4 inns, 7 wkts, econ 6.1'},opp:'vs Australia: 10 inns, 14 wkts',
+ situ:[['Econ overs 16-20','6.9','Team avg 9.8'],['Yorker %','34%','League avg 12%'],['Dot % at the death','44%','Team avg 31%'],['Today','4-0-28-2','Spell complete']],
+ pressure:92,h2h:{vs:'mm',val:'62 (41)',line:'Out 3 times, incl. today'},
+ fit:{v:'Spell Complete',tone:'',note:'Finished 4-0-28-2 in the first innings, including Marsh at 17.6.'},
+ style:'Pace spearhead and death-overs specialist.',why:'Economy 6.3 and 12 wickets in his last five. Took his 100th T20I wicket today.'},
+ky:{clutch:68,n:'Kuldeep Yadav',t:'IND',r:'Bowler',j:23,last5:[[3,22,4],[2,30,4],[1,26,4],[2,24,4],[4,19,4]],career:[48,'74','13.9','6.8'],impact:86,
+ venue:{key:'Venue dot ball %',val:'42%',line:'MCG: 2 inns, 5 wkts, econ 6.9'},opp:'vs Australia: 5 inns, 8 wkts',
+ situ:[['Econ on turning pitches','6.1','Team avg 8.2'],['Wkts per match vs LHB','1.1','vs RHB 0.8'],['Dot % overs 7-15','45%','Team avg 36%'],['Today','4-0-29-2','Head and Green']],
+ pressure:78,h2h:{vs:'th',val:'29 (27)',line:'Out 3 times, incl. today'},
+ fit:{v:'Spell Complete',tone:'',note:'Took 2/29. The grip he found is why Zampa\'s last over is so dangerous now.'},
+ style:'Left-arm wrist spinner. Strong against left-handers.',why:'Primed pre-match for a dry MCG and delivered: Head and Green for 29.'},
+th:{clutch:55,n:'Travis Head',t:'AUS',r:'Opener',j:62,hand:'Left-hand bat',last5:[[51,29],[22,15],[68,34],[9,8],[40,24]],career:[38,'990','28.3','175.0'],impact:82,
+ venue:{key:'Venue boundary %',val:'25%',line:'MCG: 4 inns, 188 runs, SR 171'},opp:'vs India: 8 inns, 244 runs',
+ situ:[['Powerplay SR','184','Team avg 148'],['Avg batting first','31.6','Team avg 26'],['First-10-balls dot %','31%','Team avg 38%'],['SR vs wrist-spin','118','vs pace 192']],
+ pressure:66,h2h:{vs:'ky',val:'29 (27)',line:'Out 3 times, incl. today'},
+ fit:{v:'Innings Done · 41 (22)',tone:'',note:'Out to Kuldeep at 6.1. Caught Abhishek in the chase.'},
+ style:'Left-handed opener who dominates the powerplay.',why:'SR 175 and two 50+ scores in his last five. Wrist-spin remains his weak spot.'},
+mm:{clutch:60,n:'Mitchell Marsh',t:'AUS',r:'All-rounder',j:8,hand:'Right-hand bat',last5:[[44,30],[12,11],[61,38],[28,20],[35,24]],career:[70,'2,030','31.7','156.0'],impact:84,
+ venue:{key:'Venue boundary %',val:'20%',line:'MCG: 6 inns, 201 runs, SR 149'},opp:'vs India: 10 inns, 285 runs',
+ situ:[['SR overs 11-17','151','Team avg 139'],['Avg batting first','35.2','Team avg 26'],['First-10-balls dot %','40%','Team avg 38%'],['Econ overs 16-20 (bowling)','10.6','Rarely bowls at the death']],
+ pressure:74,h2h:{vs:'jb',val:'62 (41)',line:'Out 3 times, incl. today'},
+ fit:{v:'Innings Done · 52 (40)',tone:'',note:'Top-scored. Captaincy call: who bowls the 17th and the 19th.'},
+ style:'Captain. Hits straight and bowls seam.',why:'Anchored the innings with 52. Now his biggest impact is deciding when Zampa and Hazlewood bowl their last overs.'},
+td:{clutch:58,n:'Tim David',t:'AUS',r:'Batter',j:85,hand:'Right-hand bat',last5:[[31,17],[18,12],[48,25],[6,6],[27,14]],career:[54,'1,010','34.8','171.0'],impact:80,
+ venue:{key:'Venue boundary %',val:'28%',line:'MCG: 3 inns, 90 runs, SR 167'},opp:'vs India: 6 inns, 134 runs',
+ situ:[['SR overs 16-20','191','Team avg 162'],['Avg batting first','33.0','Team avg 26'],['First-10-balls dot %','37%','Team avg 38%'],['Catches at long-on this year','9','Took Suryakumar today']],
+ pressure:70,h2h:{vs:'jb',val:'14 (15)',line:'Out once'},
+ fit:{v:'Innings Done · 38* (21)',tone:'',note:'Finished unbeaten and took the catch that removed Suryakumar.'},
+ style:'Finisher with huge power against spin.',why:'Strikes at 191 in the last five overs. Gave Australia the extra 12 runs above par.'},
+ji:{clutch:52,n:'Josh Inglis',t:'AUS',r:'Wicketkeeper',j:48,hand:'Right-hand bat',last5:[[38,24],[14,12],[55,30],[22,17],[9,10]],career:[52,'1,150','26.1','151.0'],impact:72,
+ venue:{key:'Venue boundary %',val:'18%',line:'MCG: 3 inns, 98 runs, SR 144'},opp:'vs India: 7 inns, 160 runs',
+ situ:[['Powerplay SR','158','Team avg 148'],['Stumpings this year','4','Most in the side'],['First-10-balls dot %','39%','Team avg 38%'],['SR vs pace','149','vs spin 133']],
+ pressure:58,h2h:{vs:'jb',val:'11 (14)',line:'Out 3 times, incl. today'},
+ fit:{v:'Innings Done · 18 (17)',tone:'',note:'Bowled by Bumrah. Keeping to Zampa on a gripping pitch.'},
+ style:'Keeper-batter who attacks in the powerplay.',why:'Dangerous early but out cheaply twice recently. Stumping chances off Zampa could matter.'},
+az:{clutch:88,n:'Adam Zampa',t:'AUS',r:'Bowler',j:88,last5:[[2,26,4],[1,31,4],[3,22,4],[2,28,4],[1,24,4]],career:[100,'130','20.4','7.3'],impact:87,
+ venue:{key:'Venue dot ball %',val:'41%',line:'MCG: 6 inns, 9 wkts, econ 6.6'},opp:'vs India: 11 inns, 15 wkts',
+ situ:[['Econ on gripping pitches','6.2','Team avg 8.4'],['Dot % vs new batters (first 6 balls)','58%','Team avg 39%'],['Wkts in overs 16-20 since 2024','14','Most for Australia'],['Today','3-0-21-1','One over left']],
+ pressure:86,h2h:{vs:'hp',val:'34 (31)',line:'Dismissed Hardik 2 times'},
+ fit:{v:'Strong matchup',tone:'g',note:'One over left on a pitch that grips, and Hardik is fresh. Australia\'s best card for the 17th.'},
+ style:'Leg-spinner who takes wickets in the middle overs.',why:'Dismissed Suryakumar with the last ball of the 15th. Economy 6.2 on gripping pitches and 58% dots to new batters.'},
+jh:{clutch:86,n:'Josh Hazlewood',t:'AUS',r:'Bowler',j:38,last5:[[1,24,4],[2,19,4],[3,26,4],[0,33,4],[2,21,4]],career:[44,'59','19.5','7.5'],impact:85,
+ venue:{key:'Venue dot ball %',val:'45%',line:'MCG: 3 inns, 5 wkts, econ 7.0'},opp:'vs India: 6 inns, 8 wkts',
+ situ:[['Econ overs 16-20','7.4','Team avg 9.6'],['Dot % at the death','41%','Team avg 31%'],['vs Hardik','3 wkts in 38 balls','His best matchup'],['Today','3-0-22-1','One over left']],
+ pressure:83,h2h:{vs:'hp',val:'41 (38)',line:'Dismissed Hardik 3 times'},
+ fit:{v:'Reliable at the death',tone:'g',note:'The most reliable death bowler on either side this year. Saving him for the 19th is the obvious plan.'},
+ style:'Tall seamer who hits the deck.',why:'Death economy 7.4 and 41% dot balls in overs 16-20. Has the wood on Hardik.'},
+ms:{clutch:68,n:'Mitchell Starc',t:'AUS',r:'Bowler',j:56,last5:[[2,34,4],[1,41,4],[3,30,4],[0,38,4],[2,36,4]],career:[65,'79','23.1','8.2'],impact:76,
+ venue:{key:'Venue dot ball %',val:'34%',line:'MCG: 5 inns, 6 wkts, econ 8.4'},opp:'vs India: 9 inns, 11 wkts',
+ situ:[['Econ overs 16-20','10.1','Team avg 9.6'],['Econ vs LHB at the death','11.3','vs RHB 9.0'],['Yorker %','21%','League avg 12%'],['Today','3-0-29-0','Back for the 16th']],
+ pressure:68,h2h:{vs:'tv',val:'28 (17)',line:'Never dismissed Tilak'},
+ fit:{v:'High risk, high reward',tone:'y',note:'Takes wickets at the death but concedes 11.3 an over to left-handers. Tilak is on strike and Rinku is next.'},
+ style:'Left-arm fast bowler who swings it early and yorks late.',why:'Three of his last five spells went for 34+. His 16th over is India\'s best chance to catch up with the rate.'},
+pc:{clutch:74,n:'Pat Cummins',t:'AUS',r:'Bowler',j:30,last5:[[1,29,4],[2,27,4],[0,35,4],[2,24,4],[1,31,4]],career:[64,'72','24.8','7.9'],impact:78,
+ venue:{key:'Venue dot ball %',val:'38%',line:'MCG: 4 inns, 5 wkts, econ 7.6'},opp:'vs India: 9 inns, 10 wkts',
+ situ:[['Econ overs 16-20','9.2','Team avg 9.6'],['Slower-ball %','29%','League avg 18%'],['Econ vs LHB at the death','9.8','vs RHB 8.6'],['Today','3-0-24-1','Bowled Samson']],
+ pressure:77,h2h:{vs:'tv',val:'18 (14)',line:'Never dismissed Tilak'},
+ fit:{v:'Steady, Not Spectacular',tone:'y',note:'Reliable slower ball, but left-handers go at 9.8 an over against him at the death.'},
+ style:'Seamer with a sharp slower ball.',why:'One over left. Holds his length under pressure; the question is whether the left-handers line him up.'},
+cg:{clutch:58,bowl:1,n:'Cameron Green',t:'AUS',r:'All-rounder',j:2,last5:[[1,22,3],[0,18,2],[2,30,4],[1,26,3],[0,14,2]],career:[40,'21','32.0','9.1'],impact:66,
+ venue:{key:'Venue dot ball %',val:'30%',line:'MCG: 3 inns, 2 wkts, econ 9.4'},opp:'vs India: 5 inns, 3 wkts',
+ situ:[['Econ overs 16-20','10.8','Team avg 9.6'],['Death overs bowled this year','6','Rarely used here'],['Econ vs LHB','9.9','vs RHB 8.7'],['Today','1-0-9-0','Three overs left']],
+ pressure:55,h2h:{vs:'tv',val:'12 (7)',line:'Never dismissed Tilak'},
+ fit:{v:'Weak Link at the Death',tone:'r',note:'Six death overs this year at 10.8 an over. If he bowls the 20th, India are favourites.'},
+ style:'Tall all-rounder who bowls hard-length seam.',why:'Australia\'s sixth option. Every death over he bowls is one India will target.'}
+},
+
+/* ---- AI situational verdict: "Who can win it for us from here?" ---- */
+verdict:{
+ IND:{headline:'Gettable, but only if Tilak bats deep',tags:['54 off 30 · RRR 10.8','Pitch gripping','New batter in','Zampa: 1 over left'],
+  body:'Par for the last five overs here is about 46, so we are roughly 8 runs behind a winning chase. The plan: go hard at Starc\'s over while Tilak is on strike, play Zampa\'s last over for singles, and keep Hardik away from leg-spin early. Lose Tilak and the ask goes past 12 an over.',
+  picks:[{id:'tv',score:91,tag:'The anchor',line:'Set on 26 (24). Averages 52 chasing 170+ and has never fallen to Zampa.'},{id:'rs',score:86,tag:'The finisher in waiting',line:'Next in. SR 181 in overs 16-20 and 58 off 33 at the MCG.'},{id:'hp',score:74,tag:'The X-factor',line:'SR 172 against pace at the death, but 96 in his first 10 balls against leg-spin.'}]},
+ AUS:{headline:'Ours to lose: squeeze them with spin',tags:['Defending 54 off 30','Pitch gripping','New batter in','Zampa + Hazlewood: 1 over each'],
+  body:'India need 10.8 an over on a surface where spin has gone at 7.9. Bowl Zampa at Hardik, save Hazlewood for the 19th, and don\'t let Starc\'s over to the left-handers go for 15+. One more wicket brings Rinku in, and after him Axar.',
+  picks:[{id:'az',score:90,tag:'The trump card',line:'One over left. Economy 6.2 on gripping pitches and 58% dots to new batters.'},{id:'jh',score:87,tag:'The banker',line:'Death economy 7.4. Has dismissed Hardik 3 times in 38 balls.'},{id:'ms',score:66,tag:'The gamble',line:'Wicket-taker, but goes at 11.3 to left-handers at the death.'}]}},
+
+story:{
+ IND:['Australia posted 178/4, about 12 above par here. Bumrah (2/28) and Kuldeep (2/29) stopped it becoming 190.','We are 125/3 after 15. Suryakumar\'s 44 got us into the game, but Zampa just removed him at long-on with the last ball of the over.','54 off 30, with Tilak set and Hardik fresh. Rinku is next and has the best finishing numbers in the squad.'],
+ AUS:['We posted 178/4, led by Marsh\'s 52 and Tim David\'s 38 not out.','India are 125/3, and Zampa has just removed Suryakumar with the last ball of the 15th.','They need 54 off 30 on a pitch that is gripping. Two tight overs and this is ours.']},
+
+needs:{IND:['Tilak to bat through','12+ off Starc\'s over','No wicket to Zampa'],AUS:['A wicket in the next 2 overs','Zampa at Hardik','Hazlewood for the 19th']},
+
+/* ---- "Ask the Dugout" conversation prompts ---- */
+dugout:{
+ IND:[
+  {q:'Can our current pair finish this chase?',verdict:'Possible, but they probably need Rinku',tone:'y',
+   summary:'Tilak can bat through, but Hardik\'s start against spin is the weak link. The most likely winning route: Tilak and Hardik add 25 to 30, and Rinku finishes it. Chance the current pair finishes it alone: 38% (illustrative).',
+   evidence:['Tilak: 37, 56, 22, 41 and 19 in his last five, three of them in chases.','Hardik: 28 (15), 41 (22) and 33 (17) in his last three wins, all as a finisher.'],
+   splits:[['Tilak avg chasing 170+','52.3'],['Hardik SR vs leg-spin, first 10 balls','96'],['Hardik SR vs pace at the death','172']],players:['tv','hp']},
+  {q:'Who is our biggest threat with the ball at the death?',verdict:'Josh Hazlewood, not Starc',tone:'r',
+   summary:'Starc gets the headlines, but Hazlewood is the bowler who can end this chase. He has one over left, a death economy of 7.4, and has dismissed Hardik three times in 38 balls. Zampa\'s last over on this surface is the hidden danger.',
+   evidence:['Hazlewood\'s last five: 1/24, 2/19, 3/26, 0/33, 2/21.','Starc went for 34, 41 and 38 in three of his last five.'],
+   splits:[['Hazlewood econ, overs 16-20','7.4'],['Hazlewood dot % at the death','41%'],['Starc econ vs LHB at the death','11.3']],players:['jh','az','ms']},
+  {q:'Which bench/incoming player has the best venue record here?',verdict:'Rinku Singh, comfortably',tone:'g',
+   summary:'Rinku has 58 off 33 in two MCG innings and a 27% boundary rate here. Axar is the other option, but has 41 off 30 here and is slow to start against pace.',
+   evidence:['Rinku\'s last five: 30 (15), 8 (7), 44 (22), 17 (9), 26 (13).','Axar\'s last five: 12, 20, 5, 31, 9.'],
+   splits:[['Rinku venue boundary %','27%'],['Rinku avg, last 5 overs of chases','61.0'],['Axar SR overs 16-20','139']],players:['rs','ap']}],
+ AUS:[
+  {q:'Can our bowlers defend 54 off 30?',verdict:'Yes, if Zampa bowls at Hardik',tone:'g',
+   summary:'Hazlewood, Cummins, Starc and Zampa have one over each, with Maxwell and Green as cover. The danger over is Starc\'s against the left-handers. Chance we defend it: 56% (illustrative).',
+   evidence:['Zampa\'s last five: 2/26, 1/31, 3/22, 2/28, 1/24.','Hazlewood went at 7 an over or less in four of his last five spells.'],
+   splits:[['Zampa econ on gripping pitches','6.2'],['Zampa dot % vs new batters','58%'],['India need','10.8 an over']],players:['az','jh']},
+  {q:'Who is their biggest threat at the death?',verdict:'Rinku Singh, if he gets in',tone:'r',
+   summary:'Tilak is set, but Rinku is the player who wins chases from here, with SR 181 in overs 16-20. Hardik is dangerous against pace but slow to start against spin.',
+   evidence:['Rinku: 44 (22) and 30 (15) in his last five.','Tilak is unbeaten in his last three chases of 170+.'],
+   splits:[['Rinku SR overs 16-20','181'],['Tilak avg chasing 170+','52.3'],['Hardik SR vs pace at the death','172']],players:['rs','tv','hp']},
+  {q:'Which of our bowlers has the best record here?',verdict:'Adam Zampa',tone:'g',
+   summary:'Zampa has 9 wickets at an economy of 6.6 in six T20Is at the MCG, and the pitch is gripping tonight. Hazlewood is next best at 7.0.',
+   evidence:['Zampa removed Suryakumar with the last ball of the 15th.','Hazlewood: 5 wickets at an economy of 7.0 here.'],
+   splits:[['Zampa MCG econ','6.6'],['Hazlewood MCG econ','7.0'],['Starc MCG econ','8.4']],players:['az','jh','ms']}]},
+
+/* ---- "Just walked in" AI lines per player (LLM-ready) ---- */
+asks:{
+ hp:'Yes, if the overs fall his way. He strikes at 172 against pace at the death, so a seamer first is his best entry point. Against Zampa, singles until he has faced 8 balls.',
+ rs:'This is exactly his job: SR 181 in overs 16-20 and the best finishing record in the squad. Give him strike against pace and keep Tilak at the other end.',
+ ap:'Only as a stopgap. He is slow to start against pace at the death, so his job is to rotate strike to the set batter.',
+ ms:'This is the over to target. Starc concedes 11.3 an over to left-handers at the death and has never dismissed Tilak. A yorker could still flip it.',
+ az:'Australia\'s best card on this pitch: economy 6.2 on gripping surfaces and 58% dots to new batters.',
+ pc:'Steady, but left-handers score at 9.8 an over against him at the death. The slower ball is his weapon.',
+ jh:'The banker. Death economy 7.4 and 41% dots. If anyone can defend a small total in one over, it is him.',
+ cg:'The weak link. Six death overs this year at 10.8 an over. India should attack every ball.'},
+
+/* ---- "Primed for today" (form + venue) ---- */
+primed:[
+ {id:'tv',score:88,tags:['Form rising','Chasing specialist'],line:'Three 35+ scores in his last five, and the best player of spin left on a gripping surface.'},
+ {id:'az',score:87,tags:['Pitch match','Death wickets'],line:'The dry surface suits his skiddy leg-break: economy 6.2 on gripping pitches.'},
+ {id:'rs',score:85,tags:['Venue fit','Death SR 181'],line:'Long square boundaries reward straight hitters. 58 off 33 here.'},
+ {id:'ky',score:84,tags:['Delivered: 2/29','Pitch match'],line:'Flagged pre-match for a dry MCG. Took Head and Green.'}],
+
+faceoff:{a:'hp',b:'az',rows:[['34 (31)','Head-to-head','2 wkts'],['96','Hardik SR v leg-spin, first 10 balls · Zampa dot % v new batters','58%'],['172','Hardik death SR v pace · Zampa econ on gripping pitches','6.2']],
+ read:'Zampa has one over left and Hardik needs about 8 balls to settle against leg-spin. If Australia hold Zampa back for Hardik, this contest decides the chase.',edge:'Zampa 57%'},
+
+milestones:[{p:'jb',t:'100 T20I wickets',st:'a',n:'Reached when he removed Inglis'},{p:'mm',t:'Fifty today',st:'a',n:'52 off 40'},{p:'tv',t:'Fifty in a chase',st:'p',n:'Needs 24 more'},{p:'az',t:'Best T20I figures at the MCG',st:'p',n:'1/21 with one over left'}],
+
+info:{rows:[['Match','India v Australia, 2nd T20I'],['Series','Demo T20I series'],['Venue','Melbourne Cricket Ground'],['Boundaries','Square 81 m · Straight 72 m'],['Date & time','Today, 19:30 local'],['Toss','India won, chose to field'],['Pitch','Dry and gripping. Spin 7.9 an over today, pace 8.6'],['Weather','Clear, 22°C, low dew'],['Officials','To be announced']],
+ form:{IND:'WWLWW',AUS:'LWWLW'},h2h:{IND:11,AUS:9},note:'Avg 1st innings here: 166 · chasing side has won 46% (illustrative)'},
+
+pulse:{IND:[3100,4800,2600],AUS:[5200,2400,1500]},
+
+scorecard:[
+ {t:'AUS',sc:'178/4 (20)',b:[['th',41,22,5,2,'c Tilak b Kuldeep'],['ji',18,17,2,0,'b Bumrah'],['mm',52,40,4,2,'c Hardik b Bumrah'],['cg',12,12,1,0,'c Samson b Kuldeep'],['td',38,21,2,3,'not out'],['G. Maxwell',11,8,1,0,'not out']],bw:[['jb',4,0,28,2],['A. Singh',4,0,38,0],['hp',3,0,31,0],['ky',4,0,29,2],['ap',4,0,34,0],['as',1,0,12,0]],ex:'Extras 6 (w 4, lb 2)',fw:'1-58 (Head, 6.1), 2-79 (Inglis, 9.4), 3-104 (Green, 12.5), 4-156 (Marsh, 17.6)'},
+ {t:'IND',sc:'125/3 (15)',b:[['as',31,16,4,1,'c Head b Hazlewood'],['S. Samson',18,17,2,0,'b Cummins'],['sk',44,33,4,1,'c David b Zampa'],['tv',26,24,2,1,'not out'],['hp',0,0,0,0,'not out']],bw:[['jh',3,0,22,1],['pc',3,0,24,1],['ms',3,0,29,0],['az',3,0,21,1],['G. Maxwell',2,0,14,0],['cg',1,0,9,0]],ex:'Extras 6 (w 5, nb 1)',fw:'1-42 (Abhishek, 5.2), 2-66 (Samson, 8.3), 3-125 (Suryakumar, 14.6)'}],
+
+/* o = over, k = kind (W, 4, 6, M milestone, T turning point, runs), x = text, f = team it favours */
+commentary:[
+ {o:'14.6',k:'W',x:'WICKET! Zampa strikes with the last ball of the over. Suryakumar c David b Zampa 44 (33). IND 125/3. Hardik Pandya walks in.',f:'AUS'},
+ {o:'14.5',k:'1',x:'Tilak works Zampa to deep square leg for one.',f:'IND'},
+ {o:'14.4',k:'4',x:'FOUR! Suryakumar sweeps Zampa fine.',f:'IND'},
+ {o:'14.3',k:'2',x:'Suryakumar pushes to long-off and comes back for two.',f:'IND'},
+ {o:'14.2',k:'0',x:'Dot. Zampa skids one through and Suryakumar defends.',f:'AUS'},
+ {o:'14.1',k:'1',x:'Tilak drops it into the off side and runs.',f:'IND'},
+ {o:'13.6',k:'6',x:'SIX! Tilak lifts Maxwell straight over long-off. The short straight boundary is the release valve.',f:'IND'},
+ {o:'10.6',k:'T',x:'Turning point: Suryakumar and Tilak take 12 off Starc\'s over. Win probability IND 38% to 51% (illustrative).',f:'IND'},
+ {o:'8.3',k:'W',x:'WICKET! Cummins bowls Samson for 18. IND 66/2.',f:'AUS'},
+ {o:'5.2',k:'W',x:'WICKET! Abhishek c Head b Hazlewood 31 (16). IND 42/1.',f:'AUS'},
+ {o:'1st inn',k:'W',x:'Bumrah removes Marsh for 52 at 17.6. Australia finish on 178/4.',f:'IND'},
+ {o:'1st inn',k:'M',x:'Bumrah takes his 100th T20I wicket (illustrative).',f:'IND'}],
+
+/* clips: assetId/posterAssetId come from the Media manager (db "media"); linkOut only ever holds a real https URL you provide. */
+clips:[
+ {id:'c1',playerId:'sk',title:'Suryakumar Yadav: 44 off 33',tag:'Best innings',duration:'1:18',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null},
+ {id:'c2',playerId:'az',title:'Zampa removes Suryakumar',tag:'Wicket',duration:'0:38',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null},
+ {id:'c3',playerId:'tv',title:'Tilak lifts Maxwell for six',tag:'Six',duration:'0:22',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null},
+ {id:'c4',playerId:'ky',title:'Kuldeep: 2 for 29',tag:'Best spell',duration:'1:05',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null},
+ {id:'c5',playerId:'jb',title:'Bumrah: 100th T20I wicket',tag:'Milestone',duration:'0:44',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null},
+ {id:'c6',playerId:'mm',title:'Marsh: 52 off 40',tag:'Best innings',duration:'1:30',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null},
+ {id:'c7',playerId:'td',title:'Tim David: 38* off 21',tag:'Best innings',duration:'1:12',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null},
+ {id:'c8',playerId:'tv',title:'Tilak Varma: best of his last five',tag:'Best innings',duration:'1:40',assetId:null,posterAssetId:null,sourceLabel:'Streaming provider feed (not connected)',linkOut:null,linkLabel:null}],
+clipRights:'Footage rights belong to the respective broadcaster. Demo placeholders only.',
+
+/* ---- demo simulator: upcoming balls (bat = striker, bw = bowler) ---- */
+order:['rs','ap'],
+bowlPlan:{15:'ms',16:'az',17:'pc',18:'jh',19:'cg'},
+bowlFig:{jh:{b:18,r:22,w:1},pc:{b:18,r:24,w:1},ms:{b:18,r:29,w:0},az:{b:18,r:21,w:1},gm:{b:12,r:14,w:0,n:'G. Maxwell'},cg:{b:6,r:9,w:0}},
+sim:[
+ {o:'15.1',k:'4',r:4,bat:'tv',bw:'ms',x:'FOUR! Tilak drives Starc through cover.'},
+ {o:'15.2',k:'1',r:1,bat:'tv',bw:'ms',x:'Tilak taps it to point and Hardik is off the mark... at the other end.'},
+ {o:'15.3',k:'6',r:6,bat:'hp',bw:'ms',x:'SIX! Hardik pulls Starc over deep midwicket. First ball against pace, and gone.'},
+ {o:'15.4',k:'1',r:1,bat:'hp',bw:'ms',x:'Hardik works a single to long-on.'},
+ {o:'15.5',k:'0',r:0,bat:'tv',bw:'ms',x:'Dot. Starc nails the yorker.'},
+ {o:'15.6',k:'2',r:2,bat:'tv',bw:'ms',x:'Tilak squeezes two to third man.',tp:'Turning point: 14 off Starc\'s over. India need 40 off 24.'},
+ {o:'16.1',k:'0',r:0,bat:'hp',bw:'az',x:'Dot. Zampa\'s googly beats Hardik\'s inside edge.'},
+ {o:'16.2',k:'1',r:1,bat:'hp',bw:'az',x:'Hardik pushes a single to cover.'},
+ {o:'16.3',k:'1',r:1,bat:'tv',bw:'az',x:'Tilak sweeps for one.'},
+ {o:'16.4',k:'W',r:0,bat:'hp',bw:'az',out:'c Head b Zampa',x:'WICKET! Hardik c Head b Zampa 8 (5). Leg-spin gets the fresh batter. Rinku Singh walks in.',tp:'Turning point: Zampa removes Hardik. Win probability swings to Australia.'},
+ {o:'16.5',k:'1',r:1,bat:'rs',bw:'az',x:'Rinku is off the mark first ball.'},
+ {o:'16.6',k:'4',r:4,bat:'tv',bw:'az',x:'FOUR! Tilak reverse-sweeps Zampa\'s last ball.'},
+ {o:'17.1',k:'4',r:4,bat:'rs',bw:'pc',x:'FOUR! Rinku drills Cummins straight down the ground.'},
+ {o:'17.2',k:'1',r:1,bat:'rs',bw:'pc',x:'Rinku takes one to long-on.'},
+ {o:'17.3',k:'6',r:6,bat:'tv',bw:'pc',x:'SIX! Tilak picks the slower ball and clears long-off.'},
+ {o:'17.4',k:'1',r:1,bat:'tv',bw:'pc',x:'Single to deep square.'},
+ {o:'17.5',k:'2',r:2,bat:'rs',bw:'pc',x:'Rinku comes back for a hard-run two.'},
+ {o:'17.6',k:'1',r:1,bat:'rs',bw:'pc',x:'Rinku keeps the strike rotating.',tp:'Turning point: 15 off Cummins\' over. India need 18 off 12.'},
+ {o:'18.1',k:'0',r:0,bat:'rs',bw:'jh',x:'Dot. Hazlewood hits the deck hard.'},
+ {o:'18.2',k:'1',r:1,bat:'rs',bw:'jh',x:'Rinku gets a single off the inside edge.'},
+ {o:'18.3',k:'0',r:0,bat:'tv',bw:'jh',x:'Dot. Tilak swings and misses.'},
+ {o:'18.4',k:'4',r:4,bat:'tv',bw:'jh',x:'FOUR! Tilak upper-cuts over third man.'},
+ {o:'18.5',k:'1',r:1,bat:'tv',bw:'jh',x:'Tilak takes a single to reach fifty.',ms:'Tilak Varma reaches fifty off 35 balls (illustrative).'},
+ {o:'18.6',k:'2',r:2,bat:'rs',bw:'jh',x:'Rinku runs two to deep midwicket. 10 needed off the last over.'},
+ {o:'19.1',k:'1',r:1,bat:'tv',bw:'cg',x:'Tilak drops it and scampers through.'},
+ {o:'19.2',k:'6',r:6,bat:'rs',bw:'cg',x:'SIX! Rinku launches Green over long-on.',tp:'Turning point: Rinku\'s six leaves India needing 3 off 4.'},
+ {o:'19.3',k:'0',r:0,bat:'rs',bw:'cg',x:'Dot. Green finds a wide yorker.'},
+ {o:'19.4',k:'2',r:2,bat:'rs',bw:'cg',x:'Rinku slices two to deep point. 1 needed off 2.'},
+ {o:'19.5',k:'1',r:1,bat:'rs',bw:'cg',x:'Rinku pushes the winning single. India chase 179 with a ball to spare.'}]
+};
+
+
+/* =====================================================================
+   2. LIVE STATE (seeded from MOCK, changed only when a ball is revealed)
+   ===================================================================== */
+const clone=o=>JSON.parse(JSON.stringify(o));
+const T=MOCK.teams,P=MOCK.players,M=MOCK.match;
+const LV={batT:M.chase.t,bowlT:M.first.t,r:M.chase.r,w:M.chase.w,balls:M.chase.balls,striker:M.striker,non:M.pair.find(x=>x.id!=M.striker).id,
+ bat:{},cardOrder:[],order:clone(MOCK.order),part:clone(M.partnership),perOver:clone(M.perOver),wp:clone(M.winProb),
+ newBat:{id:'hp',ev:'Replaced Suryakumar at 14.6'},lastWicket:M.lastWicket,done:0};
+MOCK.scorecard[1].b.forEach(r=>{LV.bat[r[0]]={r:r[1],b:r[2],f:r[3],s:r[4],how:r[5]};LV.cardOrder.push(r[0])});
+const BW=clone(MOCK.bowlFig),SIM=MOCK.sim,COM=clone(MOCK.commentary),REV=[],Q=[];let SI=0,DLY=0;
+
+/* =====================================================================
+   3. ADAPTERS: the only functions the UI reads data or AI through.
+   ===================================================================== */
+let SAMPLE=null,DB=null,ASSETS=null,USR=null,CAN_EDIT=false;
+const AI={denied:false,ok:false,rl:0,vt:0,vc:null,ac:null};
+const MEDIA={p:{},c:{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okId=s=>typeof s=='string'&&/^[A-Za-z0-9_-]{4,200}$/.test(s);
+const need=()=>Math.max(0,M.target-LV.r),left=()=>120-LV.balls,rrrN=()=>left()?need()/left()*6:0,rrr=()=>rrrN().toFixed(2),crr=()=>(LV.r/LV.balls*6).toFixed(2),ovs=()=>Math.floor(LV.balls/6)+'.'+LV.balls%6,wp=t=>LV.wp[t];
+const bowlerNow=()=>MOCK.bowlPlan[Math.min(19,Math.floor(LV.balls/6))],bname=id=>P[id]?P[id].n:(BW[id]&&BW[id].n)||id,fig=id=>{const b=BW[id];return b?`${Math.floor(b.b/6)}${b.b%6?'.'+b.b%6:''}-0-${b.r}-${b.w}`:''};
+const stateKey=()=>LV.balls+':'+LV.w;
+function playerCtx(id){const p=P[id],s=LV.bat[id],b=BW[id],o={name:p.n,team:T[p.t].n,role:p.r,last5:p.last5,last5Format:(p.r=='Bowler'||p.bowl)?'[wickets,runs,overs]':'[runs,balls]',career:p.career,venue:p.venue,situationalSplits:p.situ,headToHead:{vs:bname(p.h2h.vs),value:p.h2h.val,note:p.h2h.line},pressureIndex:p.pressure,fitVerdict:p.fit.v};
+ if(s)o.today=s.how=='not out'?`${s.r} (${s.b}) not out${id==LV.striker?', on strike':''}`:`${s.r} (${s.b}) ${s.how}`;else if(LV.order.includes(id))o.today='yet to bat';
+ if(b)o.todayBowling=fig(id)+`, overs left: ${(24-b.b)/6|0}`;return o}
+function stateFor(team,q=''){const ids=new Set([LV.striker,LV.non,...LV.order.slice(0,2),...Object.keys(BW).filter(k=>P[k]&&BW[k].b<24),bowlerNow()]);Object.keys(P).forEach(k=>{if(q&&q.toLowerCase().includes(sn(k).toLowerCase()))ids.add(k)});
+ const players={};ids.forEach(k=>{if(P[k])players[k]=playerCtx(k)});
+ return {note:'All figures are illustrative demo data.',fanTeam:T[team].n,battingTeam:T[LV.batT].n,bowlingTeam:T[LV.bowlT].n,target:M.target,score:`${LV.r}/${LV.w}`,overs:ovs(),need:need(),ballsLeft:left(),requiredRate:rrr(),currentRate:crr(),
+  striker:sn(LV.striker),nonStriker:sn(LV.non),currentBowler:bname(bowlerNow()),winProbability:{India:wp('IND')+'%',Australia:wp('AUS')+'%'},
+  recentBalls:REV.slice(-8).map(e=>`${e.o}: ${e.x}`),venue:{name:MOCK.venue.name,factors:MOCK.venue.x.map(x=>`${x[0]}: ${x[1]} (${x[2]})`),read:MOCK.venue.read},players}}
+const errCode=e=>e&&e.code;
+const handleErr=e=>{const c=errCode(e);if(c=='not_granted')AI.denied=true;if(c=='rate_limited')AI.rl=Date.now()+60000};
+const aiUsable=()=>!AI.denied&&Date.now()>AI.rl;
+const AIS={ok:null,err:'',model:''};
+async function aiPost(task,body,signal){let r,j=null;try{r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,...body}),signal})}catch(e){if(signal&&signal.aborted)throw e;AIS.ok=false;AIS.err='AI backend unreachable';throw {code:'net'}}
+ try{j=await r.json()}catch(e){}
+ if(!r.ok){AIS.ok=false;AIS.err=r.status==404?'AI backend not deployed (api folder missing)':((j&&j.error)||('HTTP '+r.status));throw {code:r.status==429?'rate_limited':'http',status:r.status}}
+ AIS.ok=true;AIS.err='';return j}
+const aiTag=(pend,live)=>pend?ch('AI updating…','a'):live?ch('Live AI','a'):ch('Pre-written','y');
+function aiBar(){let c,t;if(SAMPLE){c='#0E9F63';t='Dugout AI live'}else if(AIS.ok===false){c='#C58A00';t=`AI offline: ${esc(AIS.err)}. Showing pre-written analysis.`}else if(AIS.ok===true||AIS.ready){c='#0E9F63';t=`Dugout AI live${AIS.model?' · '+esc(AIS.model):''}. Every read below is generated from form, venue, pitch and match state.`}else{c='#64748B';t='Connecting to Dugout AI…'}
+ return `<div class="row" style="gap:8px;margin-bottom:8px;font-size:12px;color:var(--m);align-items:flex-start"><span style="width:8px;height:8px;border-radius:50%;background:${c};flex:none;margin-top:5px"></span><span>${t}</span></div>`}
+const BR={k:'',req:'',d:null};
+function brief(team){const k=team+':'+stateKey();if(BR.k!=k&&BR.req!=k&&aiUsable()){BR.req=k;aiPost('brief',{data:stateFor(team)}).then(v=>{const a=x=>(Array.isArray(x)?x:[]).filter(y=>typeof y=='string'&&y).slice(0,3).map(y=>str(y,260));const d={catchup:a(v.catchup).slice(0,2),story:a(v.story),needs:a(v.needs).map(y=>str(y,60))};if(!d.catchup.length||!d.story.length)throw {code:'bad_json'};if(BR.req==k){BR.d=d;BR.k=k;render()}}).catch(e=>{handleErr(e);if(BR.req==k){BR.k=k;BR.d=null;render()}})}return BR.k==k?BR.d:(BR.d&&BR.d.team==team?BR.d:null)}
+const briefState=team=>{const k=team+':'+stateKey();return {pend:BR.k!=k&&BR.req==k,live:BR.k==k&&!!BR.d}};
+const PR={k:'',req:'',d:null};
+function primed(team){const k=team+':'+stateKey();if(PR.k!=k&&PR.req!=k&&aiUsable()){PR.req=k;const st=stateFor(team);MOCK.primed.forEach(x=>{if(P[x.id]&&!st.players[x.id])st.players[x.id]=playerCtx(x.id)});
+  aiPost('primed',{data:st}).then(v=>{const seen={},L=(Array.isArray(v&&v.picks)?v.picks:[]).filter(p=>p&&P[p.id]&&!seen[p.id]&&(seen[p.id]=1)).slice(0,4).map(p=>({id:p.id,score:Math.max(40,Math.min(99,Math.round(+p.score)||70)),tags:(Array.isArray(p.tags)?p.tags:[]).slice(0,2).map(x=>str(x,28)),line:str(p.line,180)}));if(L.length<2)throw {code:'bad_json'};if(PR.req==k){PR.d=L;PR.k=k;render()}}).catch(e=>{handleErr(e);if(PR.req==k){PR.k=k;PR.d=null;render()}})}
+ return PR.k==k&&PR.d?{L:PR.d,live:1,pend:0}:{L:PR.d||MOCK.primed,live:!!PR.d,pend:PR.req==k&&PR.k!=k}}
+function primedBody(team){const R=primed(team||'IND');return `<h2 style="margin-top:14px">AI scout: primed for the finish <small>${aiTag(R.pend,R.live)}</small></h2><p class="sm mut" style="margin:-4px 0 10px">Ranked from recent form, venue record, today's pitch and match-ups.</p><div class="xf">${R.L.map(x=>{const p=P[x.id];return `<button class="tile" data-a="dw" data-v="${x.id}" style="width:230px;text-align:left"><div class="row">${av(x.id,40)}<div style="min-width:0;flex:1"><b style="font:600 14px Inter">${p.n}</b><span>${x.tags.map(esc).join(' · ')}</span></div><div style="text-align:center">${ring(x.score,'var(--a)',40)}</div></div><span class="l2" style="margin-top:8px;font-size:12px;color:var(--t)">${esc(x.line)}</span></button>`}).join('')}</div>`}
+const MX={};
+function loadMatchup(id){const k=id+':'+stateKey()+':'+(F||'');const el=()=>document.getElementById('mx');if(MX[k]){if(MX[k]!=1&&el())paintMx(MX[k]);return}if(!aiUsable())return;MX[k]=1;const st=stateFor(F||'IND');st.players={[id]:playerCtx(id)};
+ aiPost('matchup',{data:st}).then(v=>{if(!v||!v.label||!v.note)throw {code:'bad_json'};MX[k]={label:str(v.label,40),tone:tone(v.tone),note:str(v.note,260),analysis:str(v.analysis,520)};if(el()&&el().dataset.id==id)paintMx(MX[k])}).catch(e=>{delete MX[k];handleErr(e)})}
+function paintMx(m){const e=document.getElementById('mx'),a=document.getElementById('ax');if(e)e.innerHTML=`${ch('AI matchup read','a')}<div style="margin-top:8px">${vd({v:m.label,tone:m.tone})}</div><p class="sm" style="margin-top:8px">${esc(m.note)}</p>`;if(a&&m.analysis)a.innerHTML=`<b class="sm">AI analyst read</b><p class="sm" style="margin-top:4px">${esc(m.analysis)}</p>`}
+const tone=t=>['g','y','r'].includes(t)?t:'y',str=(x,n)=>String(x??'').slice(0,n);
+function cleanAns(v){if(!v||typeof v!='object'||!v.verdict||!v.summary)throw {code:'bad_json'};
+ return {verdict:str(v.verdict,80),tone:tone(v.tone),summary:str(v.summary,600),evidence:(Array.isArray(v.evidence)?v.evidence:[]).slice(0,3).map(x=>str(x,240)),splits:(Array.isArray(v.splits)?v.splits:[]).filter(x=>Array.isArray(x)&&x.length>=2).slice(0,4).map(x=>[str(x[0],80),str(x[1],30)]),players:(Array.isArray(v.players)?v.players:[]).filter(id=>P[id]).slice(0,3)}}
+const API={
+ state:()=>LV,player:id=>P[id],story:t=>storyNow(t),needs:t=>needsNow(t),dugout:t=>MOCK.dugout[t],primed:()=>MOCK.primed,events:()=>COM,
+ clips:()=>MOCK.clips.map(c=>{const m=MEDIA.c[c.id]||{};return {...c,assetId:m.assetId||c.assetId,posterAssetId:m.posterAssetId||c.posterAssetId}}),
+ /* Ask the Dugout: Claude answers from the supplied numbers only */
+ ask:(q,st,onText,signal)=>!SAMPLE?aiPost('ask',{q,data:st},signal).then(cleanAns):SAMPLE.json(`You are "The Dugout", the analyst inside a cricket fan app. A ${st.fanTeam} fan is watching the last five overs and asks a question.
+Rules:
+- Answer from the ${st.fanTeam} fan's point of view ("we", "us", "our" means ${st.fanTeam}).
+- Use ONLY the numbers in DATA. Never invent statistics. If DATA cannot answer, say so in the summary.
+- All figures are illustrative demo data; do not claim they are real.
+- verdict: max 8 words. summary: max 55 words. evidence: up to 2 short items quoting recent innings from DATA. splits: up to 3 [label, value] pairs copied from DATA. players: up to 3 ids that are keys of DATA.players.
+- tone: "g" if the answer is good news for ${st.fanTeam}, "r" if bad news, "y" if uncertain.
+Return ONLY JSON: {"verdict":string,"tone":"g"|"y"|"r","summary":string,"evidence":[string],"splits":[[string,string]],"players":[string]}
+DATA: ${JSON.stringify(st)}
+QUESTION: ${q}`,{onText,signal,cache:false}).then(cleanAns),
+ /* Headline verdict: rule-based now, then Claude rewrites it (fallback stays on screen if anything fails) */
+ verdict:(st,team,fromClick)=>{const loc=localVerdict(team);VERD.cur=loc;VERD.src=REV.length?'offline':'demo';if(REV.length)queueAIVerdict(team,loc,fromClick);return loc},
+ verdictAI:(st,loc,signal)=>(!SAMPLE?aiPost('verdict',{data:st,cands:loc.picks.map(p=>({id:p.id,name:P[p.id].n}))},signal):SAMPLE.json(`You write the headline verdict in a cricket fan app for a ${st.fanTeam} fan during the last five overs.
+Use ONLY numbers from DATA (illustrative demo data). Speak as the fan's side ("we", "us").
+Candidates (ranked by our model, keep this order unless DATA clearly disagrees): ${JSON.stringify(loc.picks.map(p=>({id:p.id,name:P[p.id].n})))}
+Return ONLY JSON: {"headline":string max 8 words,"body":string max 32 words,"picks":[{"id":candidate id,"tag":string max 3 words,"line":string max 16 words}]} with 2 or 3 picks.
+DATA: ${JSON.stringify(st)}`,{signal,modelTier:'quick',cache:false})).then(v=>{const ids=loc.picks.map(p=>p.id);const picks=(Array.isArray(v&&v.picks)?v.picks:[]).filter(p=>p&&ids.includes(p.id)).slice(0,3).map(p=>({id:p.id,score:loc.picks.find(x=>x.id==p.id).score,tag:str(p.tag,30)||'Key player',line:str(p.line,140)}));if(!v||!v.headline||!picks.length)throw {code:'bad_json'};return {...loc,headline:str(v.headline,70),body:str(v.body,260),picks}}),
+ receipt:c=>{const f=c.f==F,t=T[F||'IND'].n,w=wp(F||'IND'),k=c.k,head=k=='W'?(f?'Got him.':'Gone. It stings.'):k=='M'?(f?'A landmark for us.':'Their landmark, our worry.'):(k=='4'||k=='6')?(f?'Boundary, our way.':'They found the rope.'):(f?'This one is ours.':'That one went against us.'),stat=`${c.x} ${T[LV.batT].n} need ${need()} off ${left()} (${rrr()} an over). ${t} win chance ${w}%.`;return {head,stat,share:`${head} ${c.o} ov. ${stat} Fan Receipt via MATCHDAY AI (illustrative demo data)`}}
+};
+
+/* =====================================================================
+   4. MATCH ENGINE: simulator, spoiler shield, rule-based verdict
+   ===================================================================== */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
+const calcWP=()=>{const n=need(),l=left();let p;if(n<=0)p=100;else if(l<=0||LV.w>=10)p=0;else{const rr=n/l*6;p=clamp(52+(9.6-rr)*7-(LV.w-3)*9+(l<=6?(rr<=9?8:-8):0),3,97)}LV.wp={IND:p,AUS:100-p}};
+function reveal(e,silent){if(LV.done)return;if(e.bat!=LV.striker&&e.bat==LV.non)[LV.striker,LV.non]=[LV.non,LV.striker];
+ const s=LV.bat[e.bat],bw=BW[e.bw],ov=Math.floor(LV.balls/6);LV.balls++;LV.r+=e.r;bw.b++;bw.r+=e.r;s.b++;s.r+=e.r;if(e.k=='4')s.f++;if(e.k=='6')s.s++;LV.part.r+=e.r;LV.part.b++;LV.perOver[ov]=(LV.perOver[ov]||0)+e.r;
+ if(e.k=='W'){LV.w++;bw.w++;s.how=e.out;LV.part={r:0,b:0,wkt:(LV.w+1)+'th'};const inc=LV.order.shift();if(inc){LV.bat[inc]={r:0,b:0,f:0,s:0,how:'not out'};LV.cardOrder.push(inc);if(LV.striker==e.bat)LV.striker=inc;else LV.non=inc;LV.newBat={id:inc,ev:`Replaced ${sn(e.bat)} at ${e.o}`}}LV.lastWicket=`${P[e.bat].n} ${e.out} ${s.r} (${s.b}), ${e.o} ov`}
+ else if(e.r%2)[LV.striker,LV.non]=[LV.non,LV.striker];
+ if(LV.balls%6==0)[LV.striker,LV.non]=[LV.non,LV.striker];
+ calcWP();if(need()<=0||left()<=0||LV.w>=10)LV.done=1;
+ const fav=(e.k=='W'||e.k=='0')?LV.bowlT:LV.batT;COM.unshift({o:e.o,k:e.k,x:e.x,f:fav});
+ if(e.ms)COM.unshift({o:e.o,k:'M',x:e.ms,f:LV.batT});if(e.tp)COM.unshift({o:e.o,k:'T',x:e.tp,f:e.k=='W'?LV.bowlT:LV.batT});
+ REV.push(e);if(!silent){if('46W'.includes(e.k))fx(COM.find(c=>c.o==e.o&&c.k==e.k));else if(e.tp)fx(COM[0])}}
+const afterReveal=fromClick=>{if(F)API.verdict(null,F,fromClick)};
+const flush=()=>{const a=Q.splice(0);a.forEach((x,i)=>reveal(x[0],i<a.length-1));if(a.length)afterReveal(true)};
+const simBall=()=>{if(LV.done)return toast('Match complete in this demo');const pend=SI;if(SI>=SIM.length)return toast('No more simulated balls');const e=SIM[SI++];if(DLY){Q.push([e,Date.now()+DLY*1000]);toast('Ball buffered by Spoiler Shield')}else{reveal(e);afterReveal(true)}};
+const jump=()=>{const ix=SIM.findIndex((e,i)=>i>=SI&&e.tp);if(ix<0)return toast('No more turning points in this demo');while(SI<=ix){const e=SIM[SI++];if(DLY)Q.push([e,Date.now()+DLY*1000]);else reveal(e,SI-1<ix)}if(!DLY)afterReveal(true);else toast('Balls buffered by Spoiler Shield')};
+const nbuf=()=>Q.length,bufTxt=()=>Q.length?`${nbuf()} ball${nbuf()==1?'':'s'} buffered · next in ${Math.max(0,Math.ceil((Q[0][1]-Date.now())/1000))}s`:'Caught up with the stream';
+const tick=()=>{const n=Date.now(),d=[];while(Q.length&&Q[0][1]<=n)d.push(Q.shift());if(d.length){d.forEach((x,i)=>reveal(x[0],i<d.length-1));afterReveal(false);render()}else{const b=document.getElementById('bf');if(b)b.textContent=bufTxt()}};
+
+/* rule-based "who can win it" model */
+function scoreBat(id){const p=P[id],s=LV.bat[id];let v=p.clutch||p.impact-10;if(!s)return clamp(v-4,30,97);if(s.how!='not out')return 0;if(s.b>=10)v+=4;if(s.b>=6&&s.r/s.b>=1.5)v+=3;if(s.b<6&&p.slow)v-=6;if(id==LV.striker)v+=1;return clamp(v,30,97)}
+function scoreBowl(id){const p=P[id],b=BW[id];if(!b||b.b>=24)return 0;let v=p.clutch||p.impact-10;if([LV.striker,LV.non].includes(p.h2h.vs))v+=4;if(b.w)v+=2;return clamp(v,30,97)}
+function cands(team){if(team==LV.batT){const ids=[LV.striker,LV.non].concat(LV.w<9?LV.order.slice(0,1):[]);return ids.filter(id=>P[id]).map(id=>({id,score:scoreBat(id)})).sort((a,b)=>b.score-a.score)}
+ return Object.keys(BW).filter(id=>P[id]&&BW[id].b<24).map(id=>({id,score:scoreBowl(id)})).sort((a,b)=>b.score-a.score).slice(0,3)}
+function pickText(id){const p=P[id],s=LV.bat[id],b=BW[id];if(s)return {tag:s.b<6?'Fresh at the crease':id==LV.striker?'On strike':'The anchor',line:`${s.r} (${s.b}) now. ${p.situ[0][0]}: ${p.situ[0][1]}.`};
+ if(LV.order.includes(id))return {tag:'Next in',line:`${p.situ[1][0]}: ${p.situ[1][1]}. ${p.venue.line.split(',')[0]}.`};
+ const ol=(24-b.b)/6|0;return {tag:ol==1?'One over left':ol+' overs left',line:`${fig(id)} today. ${p.situ[0][0]}: ${p.situ[0][1]}.`}}
+const anchor=()=>[LV.striker,LV.non].filter(id=>P[id]).sort((a,b)=>LV.bat[b].b-LV.bat[a].b)[0];
+function localVerdict(team){const n=need(),l=left(),w=LV.w,rr=rrrN(),bat=team==LV.batT,nb=bname(bowlerNow()),an=sn(anchor());let headline,body;
+ if(LV.done){const won=n<=0;const top=LV.cardOrder.filter(k=>P[k]).sort((a,b)=>LV.bat[b].r-LV.bat[a].r)[0];
+  headline=bat?(won?'We have done it':'Not our night'):(won?'They got there in the end':'We defended it');
+  body=won?`${T[LV.batT].n} chase ${M.target} with ${l} ball${l==1?'':'s'} to spare. ${P[top].n} finished ${LV.bat[top].r} not out.`:`${T[LV.bowlT].n} defend ${M.target - 1}.`;
+  const picks=LV.cardOrder.filter(k=>P[k]&&LV.bat[k].b).sort((a,b)=>LV.bat[b].r-LV.bat[a].r).slice(0,3).map(id=>({id,score:scoreBat(id)||P[id].clutch,tag:'Match winner',line:`${LV.bat[id].r} (${LV.bat[id].b}) today.`}));
+  return {headline,body,tags:['Result',`${LV.r}/${LV.w} (${ovs()})`],picks}}
+ if(bat){headline=rr<=8?'In control: just keep wickets in hand':rr<=10.5?`Gettable if ${an} bats deep`:rr<=13?'Behind the rate: we need one big over':'Slipping away: needs something special';
+  body=`${n} off ${l} at ${rr.toFixed(1)} an over, ${10-w} wickets left. ${nb} bowls ${LV.balls%6?'this':'the next'} over.`}
+ else{headline=rr<=8?'Slipping away: we need wickets now':rr<=10.5?'Knife edge: one wicket swings it':rr<=13?'Ours to lose: keep squeezing':'Nearly there: hold your nerve';
+  body=`India need ${n} off ${l} at ${rr.toFixed(1)} an over with ${10-w} wickets left. ${nb} has the ball.`}
+ const picks=cands(team).map(c=>({...c,...pickText(c.id)}));
+ return {headline,body,tags:[`${n} off ${l} · RRR ${rr.toFixed(1)}`,'Pitch gripping',`${10-w} wkts left`],picks}}
+const VERD={cur:null,src:'demo',pending:false};
+const presetAns=i=>{const d=MOCK.dugout[F][i];S.dq=i;S.ans={src:'preset',q:d.q,at:`${ovs()} ov · ${need()} off ${left()}`,d}};
+const initVerdict=()=>{if(!F)return;if(!S.ans)presetAns(0);if(REV.length)API.verdict(null,F,false);else{VERD.cur=clone(MOCK.verdict[F]);VERD.src='demo';queueAIVerdict(F,VERD.cur,true)}};
+function queueAIVerdict(team,loc,fromClick){if(!aiUsable())return;clearTimeout(AI.vt);const key=stateKey();
+ AI.vt=setTimeout(async()=>{if(AI.vc)AI.vc.abort();const ac=AI.vc=new AbortController();VERD.pending=true;render();
+  try{const v=await API.verdictAI(stateFor(team),loc,ac.signal);if(key==stateKey()&&team==F){VERD.cur=v;VERD.src='ai'}AI.ok=true}
+  catch(e){if(!ac.signal.aborted){handleErr(e);VERD.src='offline'}}
+  finally{if(AI.vc===ac){VERD.pending=false;AI.vc=null;render()}}},1200)}
+function storyNow(t){if(!REV.length)return MOCK.story[t];const s=MOCK.story[t][0],n=need(),l=left();
+ if(LV.done)return [s,`${T[LV.batT].n} finished on ${LV.r}/${LV.w} in ${ovs()} overs.`,need()<=0?(t==LV.batT?`We chased it down. ${sn(anchor())} and ${sn(LV.striker==anchor()?LV.non:LV.striker)} saw it home.`:'India chased it down. A brilliant finish, just not ours.'):''];
+ const last=REV[REV.length-1];return [s,t==LV.batT?`We are ${LV.r}/${LV.w} after ${ovs()}. Latest: ${last.x}`:`India are ${LV.r}/${LV.w} after ${ovs()}. Latest: ${last.x}`,`${n} off ${l}. ${sn(LV.striker)} on strike, ${sn(LV.non)} at the other end${LV.order[0]?', '+sn(LV.order[0])+' next':''}.`]}
+function needsNow(t){if(!REV.length)return MOCK.needs[t];if(LV.done)return ['Match complete'];const b=cands(LV.bowlT)[0];
+ return t==LV.batT?[`${rrr()} an over from here`,`${sn(anchor())} to bat through`,`${10-LV.w} wickets in hand`]:[`A wicket before ${sn(anchor())} settles it`,b?`${sn(b.id)} to bowl at ${sn(LV.striker)}`:'Death bowling plans',`Keep it under ${rrr()} an over`]}
+function catchUp(t){if(!REV.length)return t=='IND'?['Suryakumar made 44, then fell to Zampa off the last ball of the 15th.','We need 54 off 30. Tap Simulate Next Ball to follow the finish.']:['Zampa removed Suryakumar (44) off the last ball of the 15th.','India need 54 off 30. Tap Simulate Next Ball to follow the finish.'];const rn=REV.reduce((a,e)=>a+e.r,0),n=REV.length,pace=rn/n*6,ahead=pace>=rrrN(),wk=REV.filter(e=>e.k=='W').length,bd=REV.filter(e=>'46'.includes(e.k)).length,us=t==LV.batT;
+ return [`${rn} off ${n} balls since 15.0 (${pace.toFixed(1)} an over), ${bd} boundar${bd==1?'y':'ies'}, ${wk} wicket${wk==1?'':'s'}. ${ahead==us?'Momentum is with us.':'Momentum is with them.'}`,LV.done?'The match is over.':`${need()} off ${left()} at ${rrr()} an over. Win chance: ${T[t].n} ${wp(t)}%.`]}
+
+/* =====================================================================
+   5. UI
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+let F=MOCK.defaultTeam,FOL=[F],FS=['Cricket'],IN=1,RCP='';const WHY={};
+const S={tab:'fz',tm:'IND',role:'All',q:'',sort:'win',pid:null,pt:'fm',cmp:'',cf:'All',dq:0,busy:0,spk:'batter',ans:null,asking:false,stream:'',qtxt:''};
+const isB=p=>p.r=='Bowler'||!!p.bowl,SHORT={tv:'Tilak',hp:'Hardik',rs:'Rinku',sk:'Suryakumar',as:'Abhishek',ap:'Axar',jb:'Bumrah',ky:'Kuldeep'},sn=id=>SHORT[id]||(P[id]?P[id].n.split(' ').slice(-1)[0]:id);
+const setAcc=()=>document.documentElement.style.setProperty('--a',F?T[F].acc:'#0E9F63');
+const pq=id=>P[id]?`<button class="lk" data-a="dw" data-v="${id}">${P[id].n}</button>`:esc(BW[id]&&BW[id].n||id);
+const photo=id=>{const m=MEDIA.p[id];return m&&okId(m.assetId)?m:null};
+const av=(id,z=56)=>{const p=P[id],c=T[p.t],m=photo(id);if(m)return `<img class="ph" src="/_blob/${m.assetId}" alt="${esc(p.n)}" width="${z}" height="${z}" style="width:${z}px;height:${z}px;border-radius:${Math.round(z*.29)}px" loading="lazy">`;
+ return `<svg class="av" style="flex:none" width="${z}" height="${z}" viewBox="0 0 56 56"><defs><linearGradient id="g${p.t}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.c}"/><stop offset="1" stop-color="${c.d}"/></linearGradient></defs><rect width="56" height="56" rx="16" fill="url(#g${p.t})"/><circle cx="28" cy="21" r="9" fill="#D9A47E"/><path d="M19 19c0-9 18-9 18 0c-4-3-14-3-18 0z" fill="#0B1018" opacity=".8"/><path d="M5 56c1-14 11-19 23-19s22 5 23 19z" fill="#fff" opacity=".92"/><text x="28" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="${c.d}" font-family="Barlow Condensed">${p.j}</text></svg>`};
+const credit=id=>{const m=photo(id);return m?`<div class="mut" style="font-size:10px;margin-top:4px">Photo: ${esc(m.credit||'credit not supplied')}</div>`:''};
+const ring=(v,c,z=54)=>`<svg width="${z}" height="${z}" viewBox="0 0 36 36" style="flex:none"><circle cx="18" cy="18" r="15" fill="none" stroke="#E1E7EE" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${v*.942} 100" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#14202E" font-family="Barlow Condensed">${v}</text></svg>`;
+const ch=(x,c='')=>`<span class="ch ${c}">${x}</span>`,vals=p=>p.last5.map(x=>x[0]);
+const bars=id=>{const p=P[id],f=vals(p),mx=Math.max(...f,1),c=T[p.t].c,o=MOCK.opp[p.t];return `<div class="bars">${f.map((v,i)=>`<div><i style="height:${v/mx*72}px;background:${c}"></i>${v}<br>${o[i]}</div>`).join('')}</div>`};
+const f5=id=>{const p=P[id],b=isB(p),o=MOCK.opp[p.t];return `<div class="fm5">${p.last5.map((x,i)=>{const lv=b?(x[0]>=3?'hi':x[0]==0?'lo':''):(x[0]>=40?'hi':x[0]<15?'lo':'');return `<div class="${lv}"><b>${b?x[0]+'/'+x[1]:x[0]}</b>${b?x[2]+' ov':x[1]+' b'}<br>${o[i]}</div>`}).join('')}</div>`};
+const spark=(id,w=110,h=34)=>{const v=vals(P[id]),mx=Math.max(...v,1),pt=v.map((y,i)=>[i*(w-8)/4+4,h-4-y/mx*(h-8)]);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="flex:none"><polyline points="${pt.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--a)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pt[4][0].toFixed(1)}" cy="${pt[4][1].toFixed(1)}" r="3.5" fill="var(--a)"/></svg>`};
+const vd=f=>`<span class="vd ${f.tone||''}">${esc(f.v)}</span>`,tile=(a,b,c)=>`<div class="tile"><span>${a}</span><b>${b}</b><span>${c}</span></div>`;
+const FL={IND:`<rect width="30" height="10" fill="#FF9933"/><rect y="10" width="30" height="10" fill="#fff"/><rect y="20" width="30" height="10" fill="#138808"/><circle cx="15" cy="15" r="3.6" fill="none" stroke="#000080" stroke-width="1"/>`,AUS:`<rect width="30" height="30" fill="#012169"/><path d="M0 0L14 14M14 0L0 14" stroke="#fff" stroke-width="2.4"/><path d="M7 0V14M0 7H14" stroke="#fff" stroke-width="4"/><path d="M7 0V14M0 7H14" stroke="#C8102E" stroke-width="2"/><circle cx="7" cy="23" r="2.6" fill="#fff"/><circle cx="22" cy="8" r="1.4" fill="#fff"/><circle cx="25" cy="15" r="1.4" fill="#fff"/><circle cx="22" cy="23" r="1.4" fill="#fff"/><circle cx="18" cy="15" r="1.4" fill="#fff"/>`,ENG:`<rect width="30" height="30" fill="#fff"/><path d="M15 0V30M0 15H30" stroke="#C8102E" stroke-width="6"/>`,RSA:`<rect width="30" height="15" fill="#E03C31"/><rect y="15" width="30" height="15" fill="#001489"/><path d="M0 0L12 15L0 30M12 15H32" stroke="#fff" stroke-width="8" fill="none"/><path d="M0 0L12 15L0 30M12 15H32" stroke="#007A4D" stroke-width="5" fill="none"/><path d="M0 3L8 15L0 27z" fill="#000"/>`,NZL:`<rect width="30" height="30" fill="#00247D"/><path d="M0 0L14 14M14 0L0 14" stroke="#fff" stroke-width="2.4"/><path d="M7 0V14M0 7H14" stroke="#fff" stroke-width="4"/><path d="M7 0V14M0 7H14" stroke="#C8102E" stroke-width="2"/><circle cx="23" cy="9" r="1.8" fill="#C8102E" stroke="#fff" stroke-width=".6"/><circle cx="26" cy="18" r="1.8" fill="#C8102E" stroke="#fff" stroke-width=".6"/><circle cx="21" cy="23" r="1.8" fill="#C8102E" stroke="#fff" stroke-width=".6"/><circle cx="17" cy="15" r="1.8" fill="#C8102E" stroke="#fff" stroke-width=".6"/>`,PAK:`<rect width="30" height="30" fill="#01411C"/><rect width="8" height="30" fill="#fff"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="21" cy="13.5" r="5.2" fill="#01411C"/><circle cx="24" cy="11" r="1.2" fill="#fff"/>`,BAN:`<rect width="30" height="30" fill="#006A4E"/><circle cx="14" cy="15" r="6" fill="#F42A41"/>`};
+const flag=(t,z=40)=>`<svg class="flg" width="${z}" height="${z}" viewBox="0 0 30 30"><clipPath id="fc${t}"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#fc${t})">${FL[t]}</g><circle cx="15" cy="15" r="14.6" fill="none" stroke="#0f203326"/></svg>`;
+const tlz=(t,z=36)=>flag(t,z);
+const SPT=['Cricket','Football','Basketball','Tennis','Formula 1','Kabaddi'],TMS=[['IND','India','#2F6FED'],['AUS','Australia','#D9A400'],['ENG','England','#C8102E'],['RSA','South Africa','#007A4D'],['NZL','New Zealand','#222B38'],['PAK','Pakistan','#01411C'],['BAN','Bangladesh','#006A4E']];
+const rw=(a,v,n,on,s)=>`<button class="rw" data-a="${a}" data-v="${v}">${flag(s,36)}<b>${n}</b><span class="ck ${on?'on':''}"></span></button>`;
+const tog=(a,v)=>a.includes(v)?a.filter(x=>x!=v):[...a,v];
+const toast=m=>{const t=$('#ts');t.textContent=m;t.classList.add('o');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('o'),1800)};
+const foot='<div class="foot">All figures are illustrative demo data, not real match statistics.</div>';
+
+/* ---- shared score header ---- */
+const hdr=()=>`<div class="c hero"><div class="row sp"><span class="sm mut">DEMO · ${M.title} · India v Australia · ${M.venueShort}</span><span class="ch r">${LV.done?'RESULT':'<span class="dot" style="display:inline-block;margin-right:5px"></span>LIVE'}</span></div>
+${[[M.first.t,M.first.r+'/'+M.first.w,M.first.o],[LV.batT,LV.r+'/'+LV.w,ovs()]].map(x=>`<div class="row sp" style="margin:10px 0"><div class="row">${tlz(x[0],40)}<b style="font:700 22px 'Barlow Condensed'">${T[x[0]].n}</b></div><div><span class="sc">${x[1]}</span> <span class="mut n">(${x[2]})</span></div></div>`).join('')}
+<b class="acc">${LV.done?(need()<=0?`India won by ${10-LV.w} wickets`:'Australia won'):`${T[LV.batT].n} need ${need()} off ${left()}`}</b>${LV.done?'':`<span class="sm mut"> · RRR ${rrr()} · CRR ${crr()}</span>`}
+<div class="row sp sm" style="margin:10px 0 4px"><span>IND ${wp('IND')}%</span><span class="mut">Win probability</span><span>AUS ${wp('AUS')}%</span></div><div class="pb"><i style="width:${wp('IND')}%;height:8px"></i></div></div>`;
+
+/* ---- FAN ZONE ---- */
+const srcChip=s=>s=='ai'?ch('Live AI verdict','a'):s=='offline'?ch('Pre-written fallback','y'):ch('Pre-written at 15.0 ov');
+const pick=(k,i)=>{const p=P[k.id];return `<button class="c h w" data-a="dw" data-v="${k.id}" style="background:#ffffffe0"><div class="row">${av(k.id,48)}<div style="flex:1;min-width:0"><div class="sm mut">#${i+1} · ${esc(k.tag)}</div><b style="font-size:16px">${p.n}</b></div><div style="text-align:center">${ring(k.score,'var(--a)',46)}<div class="mut" style="font-size:10px">Win impact</div></div></div><p class="sm l2" style="margin-top:8px">${esc(k.line)}</p></button>`};
+function ansCard(){const a=S.ans;if(S.asking)return `<div class="c" aria-live="polite"><div class="row"><span class="ch a">AI</span><b>The Dugout is reading the game…</b></div><p class="sm mut" style="margin-top:8px">"${esc(S.askQ)}"</p><div class="stream" id="aiStream">${esc(S.stream)}</div>${S.stream?'':'<div class="sk2" style="width:80%"></div><div class="sk2" style="width:60%"></div>'}</div>`;
+ if(S.busy)return `<div class="c"><div class="row"><span class="ch a">AI</span><b>Dugout is reading the game…</b></div><div class="sk2" style="width:70%"></div><div class="sk2"></div><div class="sk2" style="width:55%"></div></div>`;
+ if(!a)return '';const d=a.d,lab=a.src=='ai'?ch('Live AI answer','a'):a.src=='offline'?ch('Fallback: '+esc(a.why||AIS.err||'AI unavailable'),'y'):ch(REV.length?'Pre-written at 15.0 ov':'Dugout verdict','a');
+ return `<div class="c swp" aria-live="polite"><div class="row sp" style="flex-wrap:wrap;gap:6px">${lab}<span class="sm mut">${esc(a.at)}</span></div><p class="sm mut" style="margin-top:10px">"${esc(a.q)}"</p><div style="margin:8px 0">${vd({v:d.verdict,tone:d.tone})}</div><p>${esc(d.summary)}</p>
+ ${d.evidence.length?`<div class="lab">Recent innings evidence</div>${d.evidence.map(e=>`<p class="sm" style="padding:7px 0;border-bottom:1px solid var(--b)">${esc(e)}</p>`).join('')}`:''}
+ ${d.splits.length?`<div class="lab">Hidden career splits</div>${d.splits.map(s=>`<div class="kv sm"><span>${esc(s[0])}</span><b class="n" style="font-size:18px">${esc(s[1])}</b></div>`).join('')}`:''}
+ ${d.players.length?`<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:12px">${d.players.map(id=>`<button class="ch a" data-a="dw" data-v="${id}" style="padding:4px 12px 4px 4px;display:inline-flex;align-items:center;gap:6px;font-size:12px">${av(id,26)}${P[id].n}</button>`).join('')}</div>`:''}</div>`}
+function fz(){if(!F)return `<div class="c" style="text-align:center;padding:28px"><h3>Follow India or Australia</h3><p class="mut">Pick one of today's teams to get the match told from your side.</p><button class="ch a" data-a="pk" style="padding:8px 18px;margin-top:12px">Choose team</button></div>`;
+ if(!VERD.cur)initVerdict();const V=VERD.cur,pr=wp(F),D=API.dugout(F),showBox=!AI.denied,B=brief(F),bs=briefState(F);
+ return `<section style="margin-top:14px">${aiBar()}<div class="c" style="border-color:${T[F].c}88;padding:10px 14px"><div class="row">${tlz(F,32)}<div style="flex:1;min-width:0"><b>${T[F].n}</b> <span class="sm mut">· win chance</span></div><b class="n" style="font-size:22px">${pr}%</b></div><div class="pb" style="background:#E1E7EE;margin-top:8px"><i style="width:${pr}%;height:8px;background:var(--a)"></i></div></div></section>
+<section><h2>AI catch-up <small>${aiTag(bs.pend,bs.live)}</small></h2><div class="c">${(B?B.catchup:catchUp(F)).map(x=>`<p class="sm" style="padding:6px 0">${esc(x)}</p>`).join('')}</div></section>
+<section><h2>Who can win it for us from here?</h2>
+<div class="c hero" style="${VERD.pending?'opacity:.75':''}"><div class="row sp" style="flex-wrap:wrap;gap:6px"><div class="row" style="flex-wrap:wrap;gap:6px">${V.tags.slice(0,2).map(x=>ch(esc(x))).join('')}</div>${VERD.pending?ch('Updating…','a'):srcChip(VERD.src)}</div><h3 style="font-size:30px;margin-top:12px;line-height:1.05;text-wrap:balance">${esc(V.headline)}</h3><p class="sm l2" style="margin-top:6px">${esc(V.body)}</p>
+<div class="g3" style="margin-top:14px">${V.picks.map(pick).join('')}</div></div></section>
+<section><h2>Ask the Dugout <small>Tap or type</small></h2>
+${showBox?`<form class="askf" id="askf"><input id="askq" maxlength="200" placeholder="Ask about this chase, e.g. should Rinku come in now?" value="${esc(S.qtxt)}" aria-label="Ask the Dugout"><button ${S.asking?'disabled':''}>Ask</button></form>`:''}
+<div class="qw">${D.map((x,i)=>`<button class="qc ${S.ans&&S.ans.src=='preset'&&i==S.dq?'on':''}" data-a="dq" data-v="${i}"><i>${'ABC'[i]}</i>${x.q}</button>`).join('')}</div>${ansCard()}</section>
+<section>${primedBody(F)}</section>
+<section><h2>The story, our way <small>${aiTag(bs.pend,bs.live)}</small></h2><div class="c">${(B?B.story:API.story(F).filter(Boolean)).map(x=>`<p class="sm" style="margin:6px 0">${esc(x)}</p>`).join('')}</div>
+<div class="g3" style="margin-top:12px">${(B&&B.needs.length?B.needs:API.needs(F)).map(x=>`<div class="c" style="padding:12px 14px"><b class="sm">${esc(x)}</b></div>`).join('')}</div></section>${foot}`}
+
+/* ---- LIVE ---- */
+function spot(){const bw=bowlerNow(),id=S.spk=='batter'?LV.newBat.id:(P[bw]?bw:'az'),p=P[id],h=p.h2h,ev=S.spk=='batter'?LV.newBat.ev:`Bowling the ${Math.floor(LV.balls/6)+1}th over · ${fig(id)}`;
+ return `<div class="c"><div class="row sp" style="flex-wrap:wrap;gap:8px"><span class="ch r">${S.spk=='batter'?'Just walked in':'Into the attack'}</span><div class="seg">${[['batter','New batter'],['bowler','Bowler']].map(x=>`<button class="${S.spk==x[0]?'on':''}" data-a="spk" data-v="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+<button class="row w" data-a="dw" data-v="${id}" style="margin-top:12px">${av(id,56)}<div style="flex:1;min-width:0"><h3>${p.n}</h3><div class="sm mut">${ev}</div></div><span class="sm acc" style="flex:none;font-weight:600">Deep stats</span></button>
+<div class="lab">Is he built for this situation?</div>${vd(p.fit)}<p class="sm l2" style="margin-top:8px">${p.fit.note}</p>
+<div class="tl4">${p.situ.slice(0,3).map(x=>tile(x[0],x[1],x[2])).join('')}${tile('vs '+sn(h.vs),h.val,h.line)}</div>
+<div class="lab">Last 5 innings</div>${f5(id)}<div class="ai"><b class="sm">${S.spk=='batter'?'Can he contribute?':'Can he hold his nerve?'}</b><p class="sm" style="margin-top:4px">${MOCK.asks[id]||p.why}</p></div></div>`}
+function live(){const rq=rrrN(),cls=k=>k=='4'?'f':k=='6'?'s':k=='W'?'w':'';
+ const cr=id=>{const p=P[id],x=LV.bat[id],on=id==LV.striker;return `<button class="c h" data-a="dw" data-v="${id}" style="flex:1;min-width:150px"><div class="row">${av(id,44)}<div style="min-width:0"><b>${p.n}${on?'*':''}</b><div class="sm mut">${x.b?'SR '+(x.r*100/x.b).toFixed(0):'Just in'}${on?' · on strike':''}</div></div></div><div class="row sp" style="margin-top:8px"><span class="big">${x.r}</span><span class="sm mut">${x.b} b · ${x.f}x4 · ${x.s}x6</span></div></button>`};
+ const I=MOCK.info,V=MOCK.venue,kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`,last6=REV.slice(-6);
+ return `<section>${hdr()}</section><section><h2>At the crease <small>* on strike</small></h2><div class="row" style="align-items:stretch;flex-wrap:wrap">${[LV.striker,LV.non].map(cr).join('')}</div>
+<div class="c" style="margin-top:12px"><div class="row sp"><span class="sm mut">Partnership ${LV.part.r} (${LV.part.b})</span><span class="sm mut">Bowler: ${bname(bowlerNow())} ${fig(bowlerNow())}</span></div>${last6.length?`<div style="margin-top:8px">${last6.map(e=>`<span class="ball ${cls(e.k)}">${e.k}</span>`).join('')}</div>`:''}<div class="sm mut" style="margin-top:8px">Last wicket: ${esc(LV.lastWicket)}</div></div></section>
+<section><h2>New player spotlight</h2>${spot()}</section>
+<section><h2>Runs per over</h2><div class="c"><div class="row sp"><span class="sm mut">Dashed line = required rate ${rq.toFixed(1)}</span></div><div class="bars">${LV.perOver.map((v,i)=>`<div><i style="height:${Math.min(v,14)*5}px;background:${v>=rq?'var(--a)':'#4DA3FF'}"></i>${i+1}</div>`).join('')}<div style="position:absolute;left:0;right:0;bottom:${Math.min(rq,14)*5+14}px;border-top:1px dashed var(--r);height:0;flex:none"></div></div></div></section>
+<section><h2>Scorecard</h2><div class="tabs">${[0,1].map(j=>`<button class="${S.inn==j?'on':''}" data-a="inn" data-v="${j}">${j?`India ${LV.r}/${LV.w}`:'Australia 178/4'}</button>`).join('')}</div>${scorecard()}</section>
+<section><details class="c"><summary>Match and venue info</summary><div style="margin-top:8px">${I.rows.map(r=>kv(r[0],r[1])).join('')}</div><div class="lab">Venue X-factors</div><div class="xf">${V.x.map(x=>tile(x[0],x[1],x[2])).join('')}</div><p class="sm" style="margin-top:8px">${V.read}</p><div class="lab">Team form (last 5)</div>${['IND','AUS'].map(t=>`<div class="row sp" style="margin:8px 0"><div class="row">${tlz(t,26)}<b>${T[t].n}</b></div><div>${I.form[t].split('').map(x=>`<span class="ball ${x=='W'?'s':'w'}">${x}</span>`).join('')}</div></div>`).join('')}<div class="sm mut">Head to head: India ${I.h2h.IND}, Australia ${I.h2h.AUS}. ${I.note}</div></details></section>${foot}`}
+function scorecard(){const j=S.inn==null?1:S.inn;if(j==0){const X=MOCK.scorecard[0];return batTable(X.b)+`<div class="sm mut" style="margin:8px 0">${X.ex} · Total ${X.sc}</div>`+bowlTable(X.bw.map(r=>[r[0],r[1],r[3],r[4]]))+`<div class="sm mut" style="margin-top:8px">Fall of wickets: ${X.fw}</div>`}
+ const rows=LV.cardOrder.map(k=>{const s=LV.bat[k];return [k,s.r,s.b,s.f,s.s,s.how]});const bw=Object.keys(BW).map(k=>[k,fig(k).split('-')[0],BW[k].r,BW[k].w]);
+ return batTable(rows)+`<div class="sm mut" style="margin:8px 0">Extras 6 · Total ${LV.r}/${LV.w} (${ovs()})</div>`+bowlTable(bw)}
+const batTable=rows=>`<div class="c ov"><table><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>${rows.map(r=>`<tr><td>${pq(r[0])}${S.inn!=0&&r[0]==LV.striker&&!LV.done?'<b style="color:var(--a)"> *</b>':''}<div class="sm mut">${r[5]}</div></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[2]?(r[1]*100/r[2]).toFixed(1):'–'}</td></tr>`).join('')}</table></div>`;
+const bowlTable=rows=>`<div class="c ov"><table><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Econ</th></tr>${rows.map(r=>{const o=String(r[1]),bl=Math.floor(+o)*6+Math.round((+o%1)*10);return `<tr><td>${pq(r[0])}</td><td>${o}</td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${bl?(r[2]/bl*6).toFixed(1):'–'}</td></tr>`}).join('')}</table></div>`;
+
+/* ---- MOMENTS ---- */
+function moments(){const FT=['All','Wickets','Fours','Sixes','Milestones','Turning'],K={Wickets:'W',Fours:'4',Sixes:'6',Milestones:'M',Turning:'T'},L=COM.filter(c=>S.cf=='All'||c.k==K[S.cf]),cls=k=>k=='4'?'f':k=='6'?'s':k=='W'?'w':'',key=COM.filter(c=>'WMT'.includes(c.k)).slice(0,3);
+ const ms=MOCK.milestones.map(m=>m.p=='tv'?{...m,st:LV.bat.tv.r>=50?'a':'p',n:LV.bat.tv.r>=50?`${LV.bat.tv.r} (${LV.bat.tv.b}) so far`:`Needs ${50-LV.bat.tv.r} more`}:m);
+ return `<section><h2 style="margin-top:14px">Key moments</h2><div class="g3">${key.map(c=>`<button class="c h" data-a="rp" data-v="${COM.indexOf(c)}" style="border-top:3px solid ${c.k=='W'?'var(--r)':c.k=='M'?'var(--u)':'#FF9F43'}"><span class="ch ${c.k=='W'?'r':'y'}">${c.k=='W'?'Wicket':c.k=='M'?'Milestone':'Turning point'} · ${c.o}</span><p class="sm l2" style="margin-top:6px">${esc(c.x)}</p></button>`).join('')}</div></section>
+<section><h2>Fan Receipts <small>Shareable, from your side</small></h2>${F?COM.filter(c=>'WM46T'.includes(c.k)).slice(0,4).map(c=>`<div class="cm"><div class="o"><b class="n" style="font-size:18px">${c.o}</b></div><div style="flex:1;min-width:0">${c.f==F?'<span class="ch a">For us</span>':'<span class="ch r">Against us</span>'}<div class="sm l2" style="margin-top:4px">${esc(c.x)}</div><button class="ch a" data-a="rc" data-v="${COM.indexOf(c)}" style="margin-top:6px">Make receipt</button></div></div>`).join(''):'<div class="c mut">Follow a team to get receipts from your side.</div>'}</section>
+${clipRow(API.clips(),'Clips')}
+<section><h2>Ball by ball</h2><div class="tabs">${FT.map(f=>`<button class="${S.cf==f?'on':''}" data-a="cf" data-v="${f}">${f}</button>`).join('')}</div>${L.length?L.map(c=>`<button class="cm w ${c.k}" data-a="rp" data-v="${COM.indexOf(c)}"><div class="o"><b class="n" style="font-size:18px">${c.o}</b></div><div style="flex:1;min-width:0"><span class="ball ${cls(c.k)}">${c.k}</span>${F&&'WM46T12'.includes(c.k)?(c.f==F?' <span class="ch a">For us</span> ':' <span class="ch r">Against us</span> '):' '}<span class="sm">${esc(c.x)}</span></div></button>`).join(''):'<div class="c mut">No events of this type yet.</div>'}</section>
+<section><h2>Milestones</h2><div class="g2">${ms.map(m=>`<div class="c" style="border-left:3px solid ${m.st=='a'?'var(--u)':'var(--a)'}">${ch(m.st=='a'?'Achieved':'Approaching',m.st=='a'?'y':'a')} <h3 style="margin-top:6px">${m.t}</h3><div class="sm mut">${pq(m.p)} · ${m.n}</div></div>`).join('')}</div></section>${foot}`}
+
+/* ---- clips ---- */
+const clipThumb=(c,z)=>{const t=P[c.playerId].t;return okId(c.posterAssetId)?`<img src="/_blob/${c.posterAssetId}" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">`:`<div style="position:absolute;inset:0;background:linear-gradient(135deg,${T[t].d},${T[t].c});display:grid;place-items:center">${av(c.playerId,z)}</div>`};
+const clipRow=(L,title)=>L.length?`<section><h2>${title} <small>${MOCK.clips[0].sourceLabel.includes('not connected')?'Placeholder feed':'Streaming feed'}</small></h2><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory">${L.map(c=>`<button data-a="clip" data-v="${c.id}" style="flex:none;width:170px;border-radius:14px;overflow:hidden;border:1px solid var(--b);background:#fff;scroll-snap-align:start"><div style="position:relative;height:96px">${clipThumb(c,52)}<span style="position:absolute;right:6px;bottom:6px;background:#0f2033cc;color:#fff;padding:0 6px;border-radius:5px;font-size:10px">${esc(c.duration)}</span>${okId(c.assetId)?'':'<span style="position:absolute;left:6px;top:6px;background:#fff;color:#14202E;padding:0 6px;border-radius:5px;font-size:10px;font-weight:600">Not loaded</span>'}</div><div style="padding:8px 10px;font-size:12px;font-weight:600" class="l2">${esc(c.title)}</div></button>`).join('')}</div><div class="mut" style="font-size:11px;margin-top:6px">${esc(MOCK.clipRights)}</div></section>`:'';
+function openClip(cid){const c=API.clips().find(x=>x.id==cid);if(!c)return;const has=okId(c.assetId),link=typeof c.linkOut=='string'&&/^https:\/\//.test(c.linkOut);
+ $('#md').innerHTML=`<div class="mc">${has?`<video class="vid" controls playsinline preload="metadata" src="/_blob/${c.assetId}" ${okId(c.posterAssetId)?`poster="/_blob/${c.posterAssetId}"`:''}></video>`:`<div style="aspect-ratio:16/9;position:relative;border-radius:14px;overflow:hidden">${clipThumb(c,84)}<span class="ch y" style="position:absolute;left:10px;top:10px;background:#fff">Clip not loaded</span></div>`}
+ <div style="margin:12px 0"><b>${esc(c.title)}</b><div class="sm mut">${esc(c.tag)} · ${esc(c.duration)}</div></div><div class="sm">Source: ${esc(c.sourceLabel)}</div><div class="mut" style="font-size:11px;margin-top:4px">${esc(MOCK.clipRights)}</div>
+ <div class="row" style="margin-top:12px;flex-wrap:wrap">${link?`<a class="ch a" href="${esc(c.linkOut)}" target="_blank" rel="noopener" style="padding:8px 14px;text-decoration:none">${esc(c.linkLabel||'Watch on source')}</a>`:''}<button class="ch a" data-a="dw" data-v="${c.playerId}" style="padding:8px 14px">Player stats</button><button class="ch" data-a="cl2" style="padding:8px 14px">Close</button></div></div>`;$('#md').classList.add('o')}
+
+/* ---- PLAYERS (squads + impact as "who can win it" sort) ---- */
+function clutchNow(id){const p=P[id];if(p.t==LV.batT){const s=LV.bat[id];if(s&&s.how!='not out')return {v:0,st:'Out'};if(s||LV.order.includes(id))return {v:scoreBat(id),st:s?(LV.done?'Not out':'At the crease'):'Yet to bat'};return {v:0,st:'Did not bat'}}
+ if(BW[id]&&BW[id].b<24&&!LV.done)return {v:scoreBowl(id),st:`${(24-BW[id].b)/6|0} over${(24-BW[id].b)/6==1?'':'s'} left`};return {v:0,st:p.t==LV.bowlT&&!isB(p)?'Innings done':'Spell done'}}
+function players(){const L=Object.keys(P).filter(i=>P[i].t==S.tm&&(S.role=='All'||P[i].r.startsWith(S.role.slice(0,-1)))&&P[i].n.toLowerCase().includes(S.q.toLowerCase()));
+ L.sort(S.sort=='win'?(a,b)=>clutchNow(b).v-clutchNow(a).v||P[b].impact-P[a].impact:S.sort=='impact'?(a,b)=>P[b].impact-P[a].impact:(a,b)=>P[a].n.localeCompare(P[b].n));
+ return `<section>${CAN_EDIT&&ASSETS&&DB?`<div class="c" style="margin:14px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Media manager</b><div class="sm mut">Editors only. Upload player photos and clips.</div></div><button class="ch a" data-a="mm" style="padding:8px 14px;flex:none">Open</button></div>`:''}
+${primedBody(F)}</section>
+<section><h2>Squads</h2><div class="tabs">${Object.keys(T).map(t=>`<button class="${S.tm==t?'on':''}" data-a="tm" data-v="${t}">${T[t].n}</button>`).join('')}</div>
+<div class="tabs">${[['win','Who can win it'],['impact','Impact Index'],['name','A to Z']].map(x=>`<button class="${S.sort==x[0]?'on':''}" data-a="sort" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+<input id="sq" placeholder="Search players" value="${esc(S.q)}" style="margin-bottom:10px;font-size:16px"><div class="tabs">${['All','Batters','Bowlers','All-rounders'].map(r=>`<button class="${S.role==r?'on':''}" data-a="role" data-v="${r}">${r}</button>`).join('')}</div>
+<div class="g2">${L.map(i=>{const p=P[i],c=clutchNow(i),win=S.sort=='win';return `<button class="c h hc" style="--tc:${T[p.t].c}" data-a="dw" data-v="${i}"><div class="row">${av(i,56)}<div style="flex:1;min-width:0"><b style="font-size:16px">${p.n}</b><div class="sm mut">${p.r} · ${c.st}</div></div><div style="text-align:center">${ring(win?c.v:p.impact,'var(--a)',46)}<div class="mut" style="font-size:10px">${win?'Win impact':'Impact'}</div></div></div><div style="margin-top:10px">${vd(p.fit)}</div></button>`}).join('')||'<div class="c mut">No players match. Clear the search or filter.</div>'}</div></section>
+<section><h2>Face-off of the day</h2>${fo()}</section>${foot}`}
+function fo(){const f=MOCK.faceoff;return `<div class="c" style="text-align:center"><div class="row sp" style="margin:4px 0 12px">${[f.a,f.b].map(id=>`<button data-a="dw" data-v="${id}" style="text-align:center;flex:1;display:flex;flex-direction:column;align-items:center">${av(id,72)}<b style="margin-top:6px">${P[id].n}</b><span class="sm mut">${P[id].r}</span></button>`).join('<b class="big" style="color:var(--r)">VS</b>')}</div>${f.rows.map(r=>`<div class="cb fo3"><b>${r[0]}</b><span class="mut">${r[1]}</span><b>${r[2]}</b></div>`).join('')}<p class="sm" style="margin-top:10px">${f.read} Edge: <b class="acc">${f.edge}</b> (illustrative).</p></div>`}
+
+/* ---- profile page ---- */
+function pf(){const id=S.pid,p=P[id],b=isB(p),L=b?['Mat','Wkts','Avg','Econ']:['Mat','Runs','Avg','SR'],t=S.pt,o=MOCK.opp[p.t],tabs=[['fm','Form'],['st','Stats'],['vo','Venue'],['cp','Compare']];let h='';
+ if(t=='fm')h=`<div class="c"><p class="sm">${p.why}</p></div><h2>Last 5 ${b?'(wickets)':'(runs)'}</h2>${bars(id)}<div class="c">${p.last5.map((x,i)=>`<div class="kv"><span>${o[i]}</span><span><b>${b?x[0]+'/'+x[1]:x[0]+' ('+x[1]+')'}</b> ${b?'· econ '+(x[1]/x[2]).toFixed(1):'· SR '+(x[0]*100/x[1]).toFixed(0)}</span></div>`).join('')}</div>`;
+ if(t=='st')h=`<div class="st">${L.map((l,i)=>`<div><span class="sm mut">${l}</span><b>${p.career[i]}</b></div>`).join('')}</div><div class="c" style="margin-top:12px"><b>Playing style</b><p class="mut sm">${p.style}</p></div><h2>Situational splits</h2><div class="c">${p.situ.map(s=>`<div class="kv"><span>${s[0]}<div class="sm">${s[2]}</div></span><b class="n" style="font-size:20px">${s[1]}</b></div>`).join('')}</div>`;
+ if(t=='vo')h=`<div class="c"><b>Venue</b><p class="mut sm">${p.venue.line} · ${p.venue.key}: ${p.venue.val}</p></div><div class="c" style="margin-top:10px"><b>Opposition</b><p class="mut sm">${p.opp}</p></div><div class="c" style="margin-top:10px"><b>Head-to-head</b><p class="mut sm">vs ${P[p.h2h.vs].n}: ${p.h2h.val}. ${p.h2h.line}.</p></div>`;
+ if(t=='cp'){const ot=Object.keys(P).filter(i=>i!=id&&isB(P[i])==b);if(!ot.includes(S.cmp))S.cmp=ot[0];const q=P[S.cmp],n=x=>parseFloat(String(x).replace(',',''));h=`<select id="cmp">${ot.map(i=>`<option value="${i}" ${i==S.cmp?'selected':''}>${P[i].n}</option>`).join('')}</select>${L.map((l,i)=>{const x=n(p.career[i]),y=n(q.career[i]),m=Math.max(x,y);return `<div class="cb"><b>${p.career[i]}</b><span class="mut" style="text-align:center">${l}</span><b style="text-align:right">${q.career[i]}</b><div style="direction:rtl"><i style="display:block;height:6px;width:${x/m*100}%;background:${T[p.t].c}"></i></div><span></span><div><i style="display:block;height:6px;width:${y/m*100}%;background:${T[q.t].c}"></i></div></div>`}).join('')}`}
+ const mine=API.clips().filter(c=>c.playerId==id&&c.tag=='Best innings');
+ return `<button class="acc" data-a="back" style="min-height:44px">← Back</button><div class="c hero hc" style="margin:4px 0 12px;--tc:${T[p.t].c}"><div class="row">${av(id,80)}<div style="flex:1;min-width:0"><h1 style="font-size:30px;line-height:1.05">${p.n}</h1><div class="mut sm">${T[p.t].n} · ${p.r} · #${p.j}</div><button class="ch a" data-a="dw" data-v="${id}" style="margin-top:8px">Deep situational stats</button></div><div style="text-align:center">${ring(p.impact,'var(--a)',60)}<div class="mut" style="font-size:10px">Impact</div></div></div>${credit(id)}</div>${clipRow(mine,'Best innings')}<div class="tabs">${tabs.map(x=>`<button class="${t==x[0]?'on':''}" data-a="pt" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${h}${foot}`}
+
+/* ---- deep stats drawer ---- */
+const openDw=id=>{const p=P[id],b=isB(p),h=p.h2h,d=$('#dw');
+ d.innerHTML=`<div class="dwb" data-a="dwx"></div><div class="dws" role="dialog" aria-label="${p.n} deep situational stats"><div class="hdl"></div><div class="row sp"><span class="ch a">DEEP SITUATIONAL STATS</span><button class="ch" data-a="dwx" style="padding:8px 14px">Close</button></div>
+<div class="row" style="margin-top:12px">${av(id,64)}<div style="flex:1;min-width:0"><h3 style="font-size:24px">${p.n}</h3><div class="sm mut">${T[p.t].n} · ${p.r} · #${p.j}</div>${credit(id)}</div><div style="text-align:center">${ring(p.impact,'var(--a)',52)}<div class="mut" style="font-size:10px">Impact</div></div></div>
+<div class="lab">Situation fit · ${LV.done?'match complete':`${T[LV.batT].n} need ${need()} off ${left()}`}</div><div id="mx" data-id="${id}">${aiUsable()&&!SAMPLE?ch('AI reading the match-up…','a')+'<div class="sk2" style="width:60%"></div>':''}${vd(p.fit)}<p class="sm" style="margin-top:8px">${p.fit.note}</p></div>
+<div class="lab">Last 5 innings</div>${f5(id)}
+<div class="lab">Signature numbers</div><div class="tl4">${tile(p.venue.key,p.venue.val,p.venue.line)}<div class="tile"><span>Pressure Index</span><b>${p.pressure}</b><div class="meter"><i style="width:${p.pressure}%"></i></div><span style="margin-top:5px">Output when the required rate is 10+</span></div>${tile('vs '+sn(h.vs),h.val,h.line)}${tile('Career '+(b?'economy':'strike rate'),p.career[3],p.career[0]+' T20Is · avg '+p.career[2])}</div>
+<div class="lab">Hidden situational splits</div><div class="c" style="padding:2px 14px">${p.situ.map(s=>`<div class="kv"><span>${s[0]}<div class="sm" style="opacity:.85">${s[2]}</div></span><b class="n" style="font-size:22px">${s[1]}</b></div>`).join('')}</div>
+<div class="ai" id="ax"><b class="sm">Analyst read</b><p class="sm" style="margin-top:4px">${p.why}</p></div>
+<div class="row" style="margin-top:14px"><button class="bt" data-a="pl" data-v="${id}">Full profile</button><button class="bt o" data-a="dwx">Close</button></div><div class="sm mut" style="margin-top:10px;text-align:center">Illustrative demo data.</div></div>`;
+ void d.offsetWidth;d.classList.add('o');d.querySelector('.dws').scrollTop=0;if(!SAMPLE)loadMatchup(id)};
+const closeDw=()=>$('#dw').classList.remove('o');
+
+/* ---- media manager (owner / editors) ---- */
+function openMM(){const pl=Object.keys(P).map(k=>`<option value="${k}">${P[k].n}</option>`).join(''),cl=MOCK.clips.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('');
+ const cur=[...Object.keys(MEDIA.p).map(k=>['player-'+k,'Photo · '+(P[k]?P[k].n:k)]),...Object.keys(MEDIA.c).map(k=>['clip-'+k,'Clip · '+((MOCK.clips.find(c=>c.id==k)||{}).title||k)])];
+ $('#md').innerHTML=`<div class="mc" style="max-height:88vh;overflow-y:auto"><div class="row sp"><b style="font-size:18px">Media manager</b><button class="ch" data-a="cl2" style="padding:8px 14px">Close</button></div><p class="sm mut" style="margin-top:4px">Only owners and editors see this. Files are stored with this artifact and shown to everyone who opens it. Upload only media you have the rights to use.</p>
+ <div class="lab">Player photo</div><div class="mmf"><select id="mmP">${pl}</select><input id="mmCr" maxlength="80" placeholder="Photo credit (shown under the photo)"><input type="file" id="mmPF" accept="image/png,image/jpeg,image/webp"><button class="bt" data-a="mmUpP">Upload photo</button></div>
+ <div class="lab">Clip video</div><div class="mmf"><select id="mmC">${cl}</select><label class="sm mut">Video (MP4 or WebM, up to 20 MB)<input type="file" id="mmCF" accept="video/mp4,video/webm"></label><label class="sm mut">Poster image (optional)<input type="file" id="mmCP" accept="image/png,image/jpeg,image/webp"></label><button class="bt" data-a="mmUpC">Upload clip</button></div>
+ <div id="mmS" class="sm" role="status" style="margin-top:10px;min-height:20px"></div>
+ <div class="lab">Current media</div>${cur.length?cur.map(c=>`<div class="mrow"><span>${esc(c[1])}</span><button class="ch r" data-a="mmRm" data-v="${c[0]}">Remove</button></div>`).join(''):'<div class="sm mut">Nothing uploaded yet. Everything uses the default avatars and placeholder clips.</div>'}</div>`;$('#md').classList.add('o')}
+const mmSay=m=>{const s=$('#mmS');if(s)s.textContent=m};
+async function upFile(f,kind){if(!f)throw new Error('Choose a file first.');if(f.size>20*1024*1024)throw new Error('File is over 20 MB.');if(!f.type.startsWith(kind))throw new Error('Wrong file type.');const r=await ASSETS.upload(f);if(!r||!okId(r.id))throw new Error('Upload did not return an id.');return r.id}
+async function mmUpP(){try{const id=$('#mmP').value,cr=$('#mmCr').value.trim();if(!cr)return mmSay('Add a photo credit first.');mmSay('Uploading photo…');const aid=await upFile($('#mmPF').files[0],'image/');await DB.doc('media/player-'+id).set({kind:'player',ref:id,assetId:aid,credit:cr.slice(0,80),updatedAt:Date.now()});MEDIA.p[id]={assetId:aid,credit:cr};mmSay('Photo saved for '+P[id].n+'.');render()}catch(e){mmSay('Could not save: '+(e&&e.message||'upload failed'))}}
+async function mmUpC(){try{const id=$('#mmC').value;mmSay('Uploading clip…');const aid=await upFile($('#mmCF').files[0],'video/');let pid=null;if($('#mmCP').files[0])pid=await upFile($('#mmCP').files[0],'image/');await DB.doc('media/clip-'+id).set({kind:'clip',ref:id,assetId:aid,posterAssetId:pid,updatedAt:Date.now()});MEDIA.c[id]={assetId:aid,posterAssetId:pid};mmSay('Clip saved.');render()}catch(e){mmSay('Could not save: '+(e&&e.message||'upload failed'))}}
+async function mmRm(key){try{await DB.doc('media/'+key).delete();const [k,ref]=[key.split('-')[0],key.slice(key.indexOf('-')+1)];if(k=='player')delete MEDIA.p[ref];else delete MEDIA.c[ref];openMM();render()}catch(e){mmSay('Could not remove it.')}}
+function applyMedia(docs){const p={},c={};(docs||[]).forEach(d=>{try{const v=typeof d.data=='function'?d.data():(d.data||d);if(!v)return;if(v.kind=='player'&&P[v.ref]&&okId(v.assetId))p[v.ref]={assetId:v.assetId,credit:str(v.credit,80)};if(v.kind=='clip'&&MOCK.clips.some(x=>x.id==v.ref)&&okId(v.assetId))c[v.ref]={assetId:v.assetId,posterAssetId:okId(v.posterAssetId)?v.posterAssetId:null}}catch(e){}});MEDIA.p=p;MEDIA.c=c;render()}
+
+/* ---- celebration overlay ---- */
+const bs=z=>`<svg width="${z}" height="${z}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#D6362F"/><path d="M6 12c8 5 8 11 0 16M34 12c-8 5-8 11 0 16" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/></svg>`,stumps='<svg width="100" height="100" viewBox="0 0 60 60"><g fill="#E8EDF4"><rect x="14" y="18" width="4" height="38" rx="2"/><rect x="28" y="18" width="4" height="38" rx="2"/><rect x="42" y="18" width="4" height="38" rx="2"/></g><rect class="bl" x="14" y="12" width="15" height="3" rx="1.5" fill="#F5C518" style="--d:-26px"/><rect class="bl" x="31" y="12" width="15" height="3" rx="1.5" fill="#F5C518" style="--d:26px"/></svg>';
+function fx(c){if(!c)return;const k=c.k,C={6:['SIX!','#20C77A'],4:['FOUR!','#4DA3FF'],W:['WICKET!','#FF5A5F'],M:['MILESTONE','#F5C518'],T:['TURNING POINT','#FF9F43']};if(!C[k])return;let [w,col]=C[k];const f=$('#fx');if(F&&k!='M'&&k!='T'){const g=c.f==F;w=g?(k=='W'?'GOT HIM!':'YES!'):(k=='W'?'GONE':'OUCH!');col=g?T[F].c:'#64748B'}
+ const ic=k=='6'||k=='4'?`<div class="fl">${bs(k=='6'?96:76)}</div>`:k=='W'?stumps:'';let p='';for(let i=0;i<30;i++){const a=Math.random()*6.28,d=140+Math.random()*220;p+=`<i class="pa" style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;${i%3?'':'background:#fff;'}animation-delay:${Math.random()*.15}s"></i>`}
+ f.style.setProperty('--c',col);f.classList.remove('o');void f.offsetWidth;f.innerHTML=`${p}<div style="text-align:center;position:relative;padding:0 16px">${ic}<div class="ft">${w}</div><div class="fs">${c.o} ov · ${esc(c.x)}</div></div>`;f.classList.add('o');clearTimeout(fx.h);fx.h=setTimeout(()=>f.classList.remove('o'),2400)}
+
+/* ---- shell ---- */
+const fpR=()=>{$('#fp').innerHTML=`<div class="row sp"><b style="font-size:16px">Following</b><button class="ch" data-a="fpc">Done</button></div><div class="sm mut" style="margin:4px 0 10px">Your first followed team from today's match sets the Fan Zone view.</div><div class="tabs" style="flex-wrap:wrap">${SPT.map(s=>`<button class="${FS.includes(s)?'on':''}" data-a="pks" data-v="${s}">${s}</button>`).join('')}</div>${TMS.map(t=>rw('pkt',t[0],t[1],FOL.includes(t[0]),t[0])).join('')}`};
+const syncUI=()=>`<div class="syncbar"><div class="hr2"><span class="sm mut" style="flex:none">Stream Sync</span><div class="sy">${[['LIVE',0],['-15s TV',15],['-45s Stream',45]].map(s=>`<button class="${DLY==s[1]?'on':''}" data-a="sy" data-v="${s[1]}">${s[0]}</button>`).join('')}</div></div>${DLY?`<div class="shd2"><span class="ch ${Q.length?'y':'a'}">Spoiler Shield ON</span><span id="bf" class="sm mut">${bufTxt()}</span>${Q.length?'<button class="ch" data-a="rv">Reveal now</button>':''}</div>`:''}</div>`;
+function render0(){const tb=[['fz','Fan Zone'],['lv','Live'],['mo','Moments'],['pl','Players']],V={fz,lv:live,mo:moments,pl:players};
+ $('#app').innerHTML=`<header><span class="logo">MATCH<b>DAY</b> AI</span><button class="pill" data-a="nav" data-v="lv"><span class="dot"></span><b>${LV.batT}</b>&nbsp;${LV.r}/${LV.w} <span class="mut">${ovs()}</span></button><button class="ch a" data-a="pk" style="padding:6px 10px;flex:none;font-size:12px;display:flex;gap:5px;align-items:center;min-height:34px" aria-label="Following">${FOL.slice(0,2).map(t=>FL[t]?flag(t,18):'').join('')}<span class="fwt">${FOL.length?'Following':'Follow teams'}</span></button>${syncUI()}</header><div class="nt">${tb.map(t=>`<button class="${S.tab==t[0]&&!S.pid?'on':''}" data-a="nav" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><main>${S.pid?pf():V[S.tab]()}</main><div class="nb">${tb.map(t=>`<button class="${S.tab==t[0]&&!S.pid?'on':''}" data-a="nav" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>`}
+const dock=()=>{const d=$('#dk');if(!['fz','lv'].includes(S.tab)||S.pid||IN){d.innerHTML='';return}d.innerHTML=`<div class="dk"><div class="row sp" style="gap:8px"><div class="row" style="min-width:0;gap:6px">${F?flag(F,20):''}<b class="n" style="font-size:19px;flex:none">${LV.batT} ${LV.r}/${LV.w}</b><span class="sm mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${LV.done?'Match complete':`${ovs()} · ${need()} off ${left()}`}</span></div>${Q.length?`<span class="ch y" style="flex:none">${Q.length} buffered</span>`:''}</div><div class="row" style="margin-top:8px;gap:8px"><button class="bt" data-a="sim" ${LV.done||SI>=SIM.length?'disabled style="opacity:.5"':''}>Simulate Next Ball</button><button class="bt o" data-a="jt" ${LV.done||SI>=SIM.length?'disabled style="opacity:.5"':''}>Jump to Turning Point</button></div></div>`};
+function render(){const ae=document.activeElement,id=ae&&ae.id,ss=id&&ae.selectionStart,se=id&&ae.selectionEnd;render0();dock();if(id){const n=document.getElementById(id);if(n&&n!==ae&&n.tagName=='INPUT'){n.focus();try{n.setSelectionRange(ss,se)}catch(e){}}}}
+
+/* ---- Ask the Dugout ---- */
+const offlineIdx=q=>{q=q.toLowerCase();return /threat|bowl|death|danger|starc|hazlewood|zampa|cummins/.test(q)?1:/bench|venue|incoming|next|record|ground|rinku|axar/.test(q)?2:0};
+async function ask(q){q=q.trim().slice(0,200);if(!q||S.asking)return;S.qtxt='';const at=`${ovs()} ov · ${need()} off ${left()}`,team=F;
+ const offline=()=>{const d=MOCK.dugout[team][offlineIdx(q)];S.ans={src:'offline',why:AIS.err,q,at,d:{...d,players:d.players.filter(id=>P[id])}}};
+ if(SAMPLE&&!aiUsable()){offline();render();return}
+ if(AI.ac)AI.ac.abort();const ac=AI.ac=new AbortController();S.asking=true;S.askQ=q;S.stream='';render();
+ try{const d=await API.ask(q,stateFor(team,q),({text})=>{const m=/"summary"\s*:\s*"((?:[^"\\]|\\.)*)/.exec(text||'');if(m){S.stream=m[1].replace(/\\n/g,' ').replace(/\\"/g,'"');const el=document.getElementById('aiStream');if(el)el.textContent=S.stream}},ac.signal);
+  if(team==F)S.ans={src:'ai',q,at,d};AI.ok=true}
+ catch(e){if(!ac.signal.aborted){handleErr(e);offline()}}
+ finally{if(AI.ac===ac){S.asking=false;S.stream='';AI.ac=null;render()}}}
+
+/* ---- events ---- */
+const H={
+ nav:v=>{S.pid=null;S.tab=v;scrollTo(0,0)},
+ dw:v=>{$('#md').classList.remove('o');openDw(v)},dwx:closeDw,
+ pl:v=>{closeDw();$('#md').classList.remove('o');S.pid=v;S.pt='fm';S.cmp='';scrollTo(0,0)},back:()=>S.pid=null,
+ dq:v=>{S.dq=+v;S.busy=1;const at=`${ovs()} ov · ${need()} off ${left()}`,d=MOCK.dugout[F][+v];S.ans={src:'preset',q:d.q,at,d};clearTimeout(H.t);H.t=setTimeout(()=>{S.busy=0;render()},450)},
+ sim:()=>simBall(),jt:()=>jump(),sy:v=>{DLY=+v;if(!DLY)flush()},rv:()=>flush(),
+ spk:v=>S.spk=v,why:v=>{WHY[v]=!WHY[v]},sort:v=>S.sort=v,
+ pt:v=>S.pt=v,tm:v=>S.tm=v,role:v=>S.role=v,inn:v=>S.inn=+v,cf:v=>S.cf=v,rp:v=>fx(COM[v]),
+ pk:()=>{$('#fp').classList.toggle('o');fpR()},fpc:()=>$('#fp').classList.remove('o'),
+ pks:v=>{FS=tog(FS,v);fpR()},
+ pkt:v=>{FOL=tog(FOL,v);const nf=FOL.find(t=>T[t])||'';if(nf!=F){F=nf;S.dq=0;S.ans=null;VERD.cur=null;setAcc();if(F)initVerdict()}fpR()},
+ cl2:()=>$('#md').classList.remove('o'),clip:v=>openClip(v),
+ mm:()=>openMM(),mmUpP:()=>mmUpP(),mmUpC:()=>mmUpC(),mmRm:v=>mmRm(v),
+ cpy:()=>{const x=RCP,ok=()=>toast('Copied for group chat'),fb=()=>{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};try{navigator.clipboard.writeText(x).then(ok,fb)}catch(e){fb()}},
+ rc:v=>{const c=COM[v],r=API.receipt(c),t=T[F||'IND'];RCP=r.share;$('#md').innerHTML=`<div class="mc" style="padding:0;overflow:hidden"><div style="background:linear-gradient(160deg,${t.d} 55%,${t.c});color:#fff;padding:22px"><div class="row sp"><div class="row">${flag(F||'IND',30)}<b class="n" style="font-size:18px;letter-spacing:1px">FAN RECEIPT</b></div><span class="sm">${c.o} ov</span></div><div class="n" style="font-size:34px;line-height:1.05;margin:16px 0 8px">${esc(r.head)}</div><p class="sm">${esc(r.stat)}</p><div class="sm" style="margin-top:14px;opacity:.8">MATCHDAY AI · illustrative demo data</div></div><div class="row" style="padding:12px"><button class="ch a" data-a="cpy" style="padding:9px 16px">Copy for group chat</button><button class="ch" data-a="cl2" style="padding:9px 16px">Close</button></div></div>`;$('#md').classList.add('o')}
+};
+const NORENDER=['rp','dwx','dw','cpy','cl2','clip','mm','mmUpP','mmUpC','mmRm','fpc'];
+document.addEventListener('click',e=>{if(!e.target.closest('#fp,[data-a="pk"]'))$('#fp').classList.remove('o');const t=e.target.closest('[data-a]');if(!t||t.disabled)return;H[t.dataset.a]?.(t.dataset.v,t);if(!NORENDER.includes(t.dataset.a))render()});
+document.addEventListener('submit',e=>{if(e.target.id=='askf'){e.preventDefault();const v=$('#askq').value;ask(v)}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeDw();$('#md').classList.remove('o')}});
+document.addEventListener('input',e=>{if(e.target.id=='sq'){S.q=e.target.value;render()}if(e.target.id=='askq')S.qtxt=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id=='cmp'){S.cmp=e.target.value;render()}});
+setInterval(tick,1000);
+
+/* ---- capabilities: light features up when they resolve ---- */
+(async()=>{const use=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+ const [s,db,as,u]=await Promise.all(['sample','db','assets','user'].map(n=>use(n).catch(()=>null)));SAMPLE=s;DB=db;ASSETS=as;USR=u;
+ try{CAN_EDIT=!!(USR&&await USR.canEdit())}catch(e){CAN_EDIT=false}
+ if(DB){try{DB.collection('media').onSnapshot(snap=>applyMedia(snap&&(snap.docs||snap)),()=>{})}catch(e){}}
+ render()})();
+
+/* ---- intro -> land on Fan Zone with the default team's POV active ---- */
+const out=()=>{if(!IN)return;IN=0;S.tab='fz';S.pid=null;$('#in').classList.add('x');setTimeout(()=>{const n=$('#in');if(n)n.remove()},700);render()};
+$('#in').onclick=out;setTimeout(out,4900);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)out();
+S.inn=1;setAcc();initVerdict();render();
+setTimeout(()=>{if(!SAMPLE)fetch('/api/ai').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{AIS.model=j.model||'';AIS.ready=1;if(!j.keySet){AIS.ok=false;AIS.err='GROQ_API_KEY not set in Vercel'}render()}).catch(e=>{if(AIS.ok==null){AIS.ok=false;AIS.err=e==404?'AI backend not deployed (api folder missing)':'AI backend unreachable (open the deployed link)'}render()})},900);
+</script></body></html>
