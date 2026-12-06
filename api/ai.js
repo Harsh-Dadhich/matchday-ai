@@ -15,12 +15,13 @@ tone: g = good news for the fan team, r = bad news, y = uncertain. If DATA canno
   verdict: (b) => ({
     sys: `${BASE}
 Write the headline verdict. Candidates are ranked by our model; keep the order unless DATA clearly disagrees.
+The headline must be an insight or a decision (e.g. "Gettable, but only if Tilak bats deep"). Never restate the score or the target. Name a player or a tactic.
 Schema: {"headline":string max 8 words,"body":string max 40 words with a concrete plan,"picks":[{"id":candidate id,"tag":string max 3 words (e.g. "The anchor","Death-over option"),"line":string max 18 words with a number from DATA}]} with 2 or 3 picks.`,
     user: `CANDIDATES: ${JSON.stringify(b.cands)}\nDATA: ${JSON.stringify(b.data)}`,
   }),
   brief: (b) => ({
     sys: `${BASE}
-Write a live briefing for the fan.
+Write a live briefing for the fan, in full plain-English sentences like a commentator (no shorthand, no abbreviations like 'Tilt' or 'RRR'); name players by surname.
 Schema: {"catchup":[2 strings, each max 28 words: what happened since 15.0 overs and who the momentum favours],"story":[3 strings, each max 32 words: how the match got here, where it stands, what decides it],"needs":[3 strings, each max 7 words: what must go our way]}
 If no balls have been bowled since 15.0, recap the situation at 15.0 instead.`,
     user: `DATA: ${JSON.stringify(b.data)}`,
