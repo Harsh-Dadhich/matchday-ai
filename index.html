@@ -565,10 +565,10 @@ function fz(){if(!F)return `<div class="c" style="text-align:center;padding:28px
 <section><h2>Who can win it for us from here?</h2>
 <div class="c hero" style="${VERD.pending?'opacity:.75':''}"><div class="row sp" style="flex-wrap:wrap;gap:6px"><div class="row" style="flex-wrap:wrap;gap:6px">${V.tags.slice(0,2).map(x=>ch(esc(x))).join('')}</div>${VERD.pending?ch('Updating…','a'):srcChip(VERD.src)}</div><h3 style="font-size:30px;margin-top:12px;line-height:1.05;text-wrap:balance">${esc(V.headline)}</h3><p class="sm l2" style="margin-top:6px">${esc(V.body)}</p>
 <div class="g3" style="margin-top:14px">${V.picks.map(pick).join('')}</div></div></section>
+<section>${primedBody(F)}</section>
 <section><h2>Ask the Dugout <small>Tap or type</small></h2>
 ${showBox?`<form class="askf" id="askf"><input id="askq" maxlength="200" placeholder="Ask about this chase, e.g. should Rinku come in now?" value="${esc(S.qtxt)}" aria-label="Ask the Dugout"><button ${S.asking?'disabled':''}>Ask</button></form>`:''}
-<div class="qw">${D.map((x,i)=>`<button class="qc ${S.ans&&S.ans.src=='preset'&&i==S.dq?'on':''}" data-a="dq" data-v="${i}"><i>${'ABC'[i]}</i>${x.q}</button>`).join('')}</div>${ansCard()}</section>
-<section>${primedBody(F)}</section>
+<div class="qw">${D.map((x,i)=>`<button class="qc ${S.ans&&S.ans.q==x.q?'on':''}" data-a="dq" data-v="${i}"><i>${'ABC'[i]}</i>${x.q}</button>`).join('')}</div>${ansCard()}</section>
 <section><h2>The story, our way <small>${aiTag(bs.pend,bs.live)}</small></h2><div class="c">${(B?B.story:API.story(F).filter(Boolean)).map(x=>`<p class="sm" style="margin:6px 0">${esc(x)}</p>`).join('')}</div>
 <div class="g3" style="margin-top:12px">${(B&&B.needs.length?B.needs:API.needs(F)).map(x=>`<div class="c" style="padding:12px 14px"><b class="sm">${esc(x)}</b></div>`).join('')}</div></section>${foot}`}
 
@@ -643,7 +643,8 @@ const openDw=id=>{const p=P[id],b=isB(p),h=p.h2h,d=$('#dw');
 <div class="lab">Signature numbers</div><div class="tl4">${tile(p.venue.key,p.venue.val,p.venue.line)}<div class="tile"><span>Pressure Index</span><b>${p.pressure}</b><div class="meter"><i style="width:${p.pressure}%"></i></div><span style="margin-top:5px">Output when the required rate is 10+</span></div>${tile('vs '+sn(h.vs),h.val,h.line)}${tile('Career '+(b?'economy':'strike rate'),p.career[3],p.career[0]+' T20Is · avg '+p.career[2])}</div>
 <div class="lab">Hidden situational splits</div><div class="c" style="padding:2px 14px">${p.situ.map(s=>`<div class="kv"><span>${s[0]}<div class="sm" style="opacity:.85">${s[2]}</div></span><b class="n" style="font-size:22px">${s[1]}</b></div>`).join('')}</div>
 <div class="ai" id="ax"><b class="sm">Analyst read</b><p class="sm" style="margin-top:4px">${p.why}</p></div>
-<div class="row" style="margin-top:14px"><button class="bt" data-a="pl" data-v="${id}">Full profile</button><button class="bt o" data-a="dwx">Close</button></div><div class="sm mut" style="margin-top:10px;text-align:center">Illustrative demo data.</div></div>`;
+<a class="bt o" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.n+(b?' best T20I spell highlights':' best T20I innings highlights'))}" target="_blank" rel="noopener" style="display:block;margin-top:14px;text-decoration:none;padding:11px 6px">Watch his best ${b?'spell':'innings'} (YouTube)</a>
+<div class="row" style="margin-top:8px"><button class="bt" data-a="pl" data-v="${id}">Full profile</button><button class="bt o" data-a="dwx">Close</button></div><div class="sm mut" style="margin-top:10px;text-align:center">Illustrative demo data.</div></div>`;
  void d.offsetWidth;d.classList.add('o');d.querySelector('.dws').scrollTop=0;if(!SAMPLE)loadMatchup(id)};
 const closeDw=()=>$('#dw').classList.remove('o');
 
@@ -670,7 +671,7 @@ function fx(c){if(!c)return;const k=c.k,C={6:['SIX!','#20C77A'],4:['FOUR!','#4DA
 
 /* ---- shell ---- */
 const fpR=()=>{$('#fp').innerHTML=`<div class="row sp"><b style="font-size:16px">Following</b><button class="ch" data-a="fpc">Done</button></div><div class="sm mut" style="margin:4px 0 10px">Your first followed team from today's match sets the Fan Zone view.</div><div class="tabs" style="flex-wrap:wrap">${SPT.map(s=>`<button class="${FS.includes(s)?'on':''}" data-a="pks" data-v="${s}">${s}</button>`).join('')}</div>${TMS.map(t=>rw('pkt',t[0],t[1],FOL.includes(t[0]),t[0])).join('')}`};
-const syncUI=()=>`<div class="syncbar"><div class="hr2"><span class="sm mut" style="flex:none">Stream Sync</span><div class="sy">${[['LIVE',0],['-15s TV',15],['-45s Stream',45]].map(s=>`<button class="${DLY==s[1]?'on':''}" data-a="sy" data-v="${s[1]}">${s[0]}</button>`).join('')}</div></div>${DLY?`<div class="shd2"><span class="ch ${Q.length?'y':'a'}">Spoiler Shield ON</span><span id="bf" class="sm mut">${bufTxt()}</span>${Q.length?'<button class="ch" data-a="rv">Reveal now</button>':''}</div>`:''}</div>`;
+const syncUI=()=>!(S.syo||DLY)?`<div style="width:100%;text-align:right;line-height:1"><button class="ch" data-a="syo" style="font-size:11px;padding:3px 10px">Spoiler delay: off</button></div>`:`<div class="syncbar"><div class="hr2"><span class="sm mut" style="flex:none">Stream Sync</span><div class="sy">${[['LIVE',0],['-15s TV',15],['-45s Stream',45]].map(s=>`<button class="${DLY==s[1]?'on':''}" data-a="sy" data-v="${s[1]}">${s[0]}</button>`).join('')}</div></div>${DLY?`<div class="shd2"><span class="ch ${Q.length?'y':'a'}">Spoiler Shield ON</span><span id="bf" class="sm mut">${bufTxt()}</span>${Q.length?'<button class="ch" data-a="rv">Reveal now</button>':''}</div>`:''}</div>`;
 function render0(){const tb=[['fz','Fan Zone'],['lv','Live'],['mo','Moments'],['pl','Players']],V={fz,lv:live,mo:moments,pl:players};
  $('#app').innerHTML=`<header><span class="logo">MATCH<b>DAY</b> AI</span><button class="pill" data-a="nav" data-v="lv"><span class="dot"></span><b>${LV.batT}</b>&nbsp;${LV.r}/${LV.w} <span class="mut">${ovs()}</span></button><button class="ch a" data-a="pk" style="padding:6px 10px;flex:none;font-size:12px;display:flex;gap:5px;align-items:center;min-height:34px" aria-label="Following">${FOL.slice(0,2).map(t=>FL[t]?flag(t,18):'').join('')}<span class="fwt">${FOL.length?'Following':'Follow teams'}</span></button>${syncUI()}</header><div class="nt">${tb.map(t=>`<button class="${S.tab==t[0]&&!S.pid?'on':''}" data-a="nav" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><main>${S.pid?pf():V[S.tab]()}</main><div class="nb">${tb.map(t=>`<button class="${S.tab==t[0]&&!S.pid?'on':''}" data-a="nav" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>`}
 const dock=()=>{const d=$('#dk');if(!['fz','lv'].includes(S.tab)||S.pid||IN){d.innerHTML='';return}d.innerHTML=`<div class="dk"><div class="row sp" style="gap:8px"><div class="row" style="min-width:0;gap:6px">${F?flag(F,20):''}<b class="n" style="font-size:19px;flex:none">${LV.batT} ${LV.r}/${LV.w}</b><span class="sm mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${LV.done?'Match complete':`${ovs()} · ${need()} off ${left()}`}</span></div>${Q.length?`<span class="ch y" style="flex:none">${Q.length} buffered</span>`:''}</div><div class="row" style="margin-top:8px;gap:8px"><button class="bt" data-a="sim" ${LV.done||SI>=SIM.length?'disabled style="opacity:.5"':''}>Simulate Next Ball</button><button class="bt o" data-a="jt" ${LV.done||SI>=SIM.length?'disabled style="opacity:.5"':''}>Jump to Turning Point</button></div></div>`};
@@ -692,10 +693,10 @@ const H={
  nav:v=>{S.pid=null;S.tab=v;scrollTo(0,0)},
  dw:v=>{$('#md').classList.remove('o');openDw(v)},dwx:closeDw,
  pl:v=>{closeDw();$('#md').classList.remove('o');S.pid=v;S.pt='fm';S.cmp='';scrollTo(0,0)},back:()=>S.pid=null,
- dq:v=>{S.dq=+v;S.busy=1;const at=`${ovs()} ov · ${need()} off ${left()}`,d=MOCK.dugout[F][+v];S.ans={src:'preset',q:d.q,at,d};clearTimeout(H.t);H.t=setTimeout(()=>{S.busy=0;render()},450)},
+ dq:v=>{S.dq=+v;if(!SAMPLE&&aiUsable()&&AIS.ok!==false){ask(MOCK.dugout[F][+v].q);return}S.busy=1;const at=`${ovs()} ov · ${need()} off ${left()}`,d=MOCK.dugout[F][+v];S.ans={src:'preset',q:d.q,at,d};clearTimeout(H.t);H.t=setTimeout(()=>{S.busy=0;render()},450)},
  sim:()=>simBall(),jt:()=>jump(),sy:v=>{DLY=+v;if(!DLY)flush()},rv:()=>flush(),
  spk:v=>S.spk=v,why:v=>{WHY[v]=!WHY[v]},sort:v=>S.sort=v,
- pt:v=>S.pt=v,tm:v=>S.tm=v,role:v=>S.role=v,inn:v=>S.inn=+v,cf:v=>S.cf=v,rp:v=>fx(COM[v]),
+ syo:()=>{S.syo=1},pt:v=>S.pt=v,tm:v=>S.tm=v,role:v=>S.role=v,inn:v=>S.inn=+v,cf:v=>S.cf=v,rp:v=>fx(COM[v]),
  pk:()=>{$('#fp').classList.toggle('o');fpR()},fpc:()=>$('#fp').classList.remove('o'),
  pks:v=>{FS=tog(FS,v);fpR()},
  pkt:v=>{FOL=tog(FOL,v);const nf=FOL.find(t=>T[t])||'';if(nf!=F){F=nf;S.dq=0;S.ans=null;VERD.cur=null;setAcc();if(F)initVerdict()}fpR()},
@@ -724,5 +725,6 @@ const out=()=>{if(!IN)return;IN=0;S.tab='fz';S.pid=null;$('#in').classList.add('
 $('#in').onclick=out;setTimeout(out,4900);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)out();
 S.inn=1;setAcc();initVerdict();render();
+setTimeout(()=>{if(!SAMPLE&&F&&S.ans&&S.ans.src=='preset'&&aiUsable()&&AIS.ok!==false)ask(MOCK.dugout[F][0].q)},6000);
 setTimeout(()=>{if(!SAMPLE)fetch('/api/ai').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{AIS.model=j.model||'';AIS.ready=1;if(!j.keySet){AIS.ok=false;AIS.err='GROQ_API_KEY not set in Vercel'}render()}).catch(e=>{if(AIS.ok==null){AIS.ok=false;AIS.err=e==404?'AI backend not deployed (api folder missing)':'AI backend unreachable (open the deployed link)'}render()})},900);
 </script></body></html>
